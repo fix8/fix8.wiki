@@ -1,1 +1,0 @@
-Welcome to the fix8 wiki!
