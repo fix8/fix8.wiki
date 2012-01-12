@@ -1,7 +1,7 @@
 To build and run fix8 you will need the following open-source/free non-commercial versions of these development libraries: 
 
 # 1. Linux
-You need to have a Linux build environment.
+You need to have a Linux build environment. fix8 may build and run on other *NIX variants but it has not been tested yet. If you get fix8 running on a different platform please tell us!
 
 # 2. Poco
 ## [Basic edition.](http://pocoproject.org/download/index.html)  
