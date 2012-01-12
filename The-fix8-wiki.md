@@ -1,5 +1,6 @@
-Welcome to the fix8 wiki!
+Welcome to the fix8 wiki!  
 
-Here you will find:
+Here you will find  
+
 * Installation instructions and HOWTOs
 * Setup and configuration help
