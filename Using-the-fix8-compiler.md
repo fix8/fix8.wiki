@@ -17,16 +17,42 @@ The fix8 compiler (f8c) takes a [quickfix](http://www.quickfixengine.org) xml sc
        f8c -p Texfix -n TEX myfix.xml
 
 ### b. Choose your namespace
-You should choose a namespace into which f8c will place all the generated types. This namespace will itself be within the FIX8 namespace. If you do not provide a namespace, f8c will generate a namespace based on the FIX version taken from the xml schema.
+You should choose a namespace into which f8c will place all the generated types. This namespace will itself be within the @FIX8@ namespace. If you do not provide a namespace, f8c will generate a namespace based on the FIX version taken from the xml schema.
 
-The following command compiles the supplied schema under the namespace TEX:
+The following command compiles the supplied schema under the namespace @TEX@:
 
     f8c -n TEX FIX44.xml
 
 ### c. Choose your file prefix
-Generated files will by default have the prefix "Myfix_". You should choose a prefix tha reflects the project name. The following command compiles the supplied schema under the namespace TEX with the prefix texgw:
+Generated files will by default have the prefix @Myfix_@. You should choose a prefix that reflects the project name. The following command compiles the supplied schema under the namespace @TEX@ with the prefix @texgw@:
 
     f8c -p texgw -n TEX FIX44.xml
 
+### d. The generated code
 
-
+<pre>
+<code>
+//-------------------------------------------------------------------------------------------------
+\#ifndef _Myfix_classes_
+\#define _Myfix_classes_
+namespace FIX8 {
+namespace TEX {
+//-------------------------------------------------------------------------------------------------
+typedef GeneratedTable<const f8String, BaseMsgEntry> Myfix_BaseMsgEntry;
+extern F8MetaCntx ctx;
+class Myfix_Router;
+//-------------------------------------------------------------------------------------------------
+class Heartbeat : public Message
+{
+   static const FieldTrait::TraitBase _traits[];
+   static const MsgType _msgtype;
+public:
+   static const unsigned short _fcnt = 1;
+   Heartbeat() : Message(ctx, _msgtype(), _traits, _traits + _fcnt) {}
+   virtual ~Heartbeat() {}
+   virtual bool process(Router& rt) const { return (static_cast<Myfix_Router&>(rt))(this); }
+   virtual bool is_admin() const { return true; }
+   static const MsgType& get_msgtype() { return _msgtype; }
+};
+</code>
+<pre>
