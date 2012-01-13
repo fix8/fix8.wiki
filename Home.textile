@@ -1,0 +1,4 @@
+Fix8 is a modern FIX framework built around an xml schema compiler and runtime library. With fix8 you can quickly develop FIX interfaces from standard or customised schemas.
+
+See the following wiki sections for more information:
+
