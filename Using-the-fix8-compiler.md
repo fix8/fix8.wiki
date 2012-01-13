@@ -33,26 +33,26 @@ The follow code is an example of some of the generated code. Notice the namespac
 <pre>
 <code>
 //-------------------------------------------------------------------------------------------------
-\#ifndef _texgw_classes_
-\#define _texgw_classes_
+\#ifndef \_texgw\_classes\_
+\#define \_texgw\_classes\_
 namespace FIX8 {
 namespace TEX {
 //-------------------------------------------------------------------------------------------------
 typedef GeneratedTable<const f8String, BaseMsgEntry> texgw_BaseMsgEntry;
 extern F8MetaCntx ctx;
-class texgw_Router;
+class texgw\_Router;
 //-------------------------------------------------------------------------------------------------
 class Heartbeat : public Message
 {
-   static const FieldTrait::TraitBase _traits[];
-   static const MsgType _msgtype;
+   static const FieldTrait::TraitBase \_traits[];
+   static const MsgType \_msgtype;
 public:
-   static const unsigned short _fcnt = 1;
-   Heartbeat() : Message(ctx, _msgtype(), _traits, _traits + _fcnt) {}
+   static const unsigned short \_fcnt = 1;
+   Heartbeat() : Message(ctx, \_msgtype(), \_traits, \_traits + \_fcnt) {}
    virtual ~Heartbeat() {}
-   virtual bool process(Router& rt) const { return (static_cast\<texgw_Router&\>(rt))(this); }
-   virtual bool is_admin() const { return true; }
-   static const MsgType& get_msgtype() { return _msgtype; }
+   virtual bool process(Router& rt) const { return (static_cast\<texgw\_Router&\>(rt))(this); }
+   virtual bool is\_admin() const { return true; }
+   static const MsgType& get\_msgtype() { return \_msgtype; }
 };
 </code>
 <pre>
