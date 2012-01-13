@@ -1,0 +1,11 @@
+h3. a. Compiler output
+
+A successful compilation by the f8c compiler will produce 6 files. In our example from "Section 3":https://github.com/dakka/fix8/wiki/Using-the-fix8-compiler, using @texgw@ as our prefix, the following files will have been created:
+
+|_. Filename |_. Description |
+|@texgw_classes.cpp@|Message class instantiation tables|
+|@texgw_classes.hpp@|Message class definitions|
+|@texgw_router.hpp@|Message router definition|
+|@texgw_traits.cpp@|Message field trait tables|
+|@texgw_types.cpp@|Fix8 field types instantiation tables|
+|@texgw_types.hpp@|Fix8 field type definitions|
