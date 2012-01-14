@@ -10,6 +10,8 @@ A successful compilation by the f8c compiler will produce 6 files. In our exampl
 |@texgw_types.cpp@|Fix8 field types instantiation tables|
 |@texgw_types.hpp@|Fix8 field type definitions|
 
+Your application needs to include _all_ these files in the build and link.
+
 h3. b. Define your session 
 
 You will need to define a session class which must derive from @FIX8::Session@. Depending on whether your fix application is a client (initiator) or a server (acceptor) you will need to select the appropriate constructor.
