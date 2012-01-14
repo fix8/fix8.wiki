@@ -34,7 +34,7 @@ The follow code is an example of some of the generated code. Notice the namespac
 <code>
 //-------------------------------------------------------------------------------------------------
 #ifndef _texgw_classes_
-#define _texg_classes_
+#define _texgw_classes_
 namespace FIX8 {
 namespace TEX {
 //-------------------------------------------------------------------------------------------------
@@ -50,7 +50,7 @@ public:
    static const unsigned short _fcnt = 1;
    Heartbeat() : Message(ctx, _msgtype(), _traits, _traits + _fcnt) {}
    virtual ~Heartbeat() {}
-   virtual bool process(Router& rt) const { return (static_cast\<texgw_Router&\>(rt))(this); }
+   virtual bool process(Router& rt) const { return (static_cast`<`texgw_Router`&>`(rt))(this); }
    virtual bool is_admin() const { return true; }
    static const MsgType& get_msgtype() { return _msgtype; }
 };
