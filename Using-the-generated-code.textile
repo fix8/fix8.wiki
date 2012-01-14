@@ -36,11 +36,11 @@ public:
 </code></pre>
 
 And in our server, we want to handler NewOrderSingle messages...
-<pre><code>class tex_router_server : public FIX8::TEX::Myfix_Router
+<pre><code>class tex_router_server : public FIX8::TEX::texgw_Router
 {
-   myfix_session_server& _session;
+   texgw_session_server& _session;
 public:
-   tex_router_server(myfix_session_server& session) : _session(session) {}
+   tex_router_server(texgw_session_server& session) : _session(session) {}
    virtual bool operator() (const FIX8::TEX::NewOrderSingle *msg) const;
 };
 </code></pre>
