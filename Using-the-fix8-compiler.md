@@ -17,7 +17,7 @@ The fix8 compiler (f8c) takes a [quickfix](http://www.quickfixengine.org) xml sc
        f8c -p Texfix -n TEX myfix.xml
 
 ### b. Choose your namespace
-You should choose a namespace into which f8c will place all the generated types. This namespace will itself be within the @FIX8@ namespace. If you do not provide a namespace, f8c will generate a namespace based on the FIX version taken from the xml schema.
+You should choose a namespace into which f8c will place all the generated types. This namespace will itself be within the `FIX8` namespace. If you do not provide a namespace, f8c will generate a namespace based on the FIX version taken from the xml schema.
 
 The following command compiles the supplied schema under the namespace TEX:
 
