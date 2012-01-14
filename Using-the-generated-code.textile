@@ -41,8 +41,6 @@ public:
 };
 </code></pre>
 
-You should override the method @handle_application@. This method will receive a callback from the framework when an application message (i.e. not a session level message) has been received. If you wish to also handle session level messages, implement @handle_admin@.
-
 h3. c. Define your session 
 
 You will need to define a session class which must derive from @FIX8::Session@. Depending on whether your fix application is a client (initiator) or a server (acceptor) you will need to select the appropriate constructor.
@@ -76,3 +74,12 @@ public:
 </code></pre>
 
 You should override the method @handle_application@. This method will receive a callback from the framework when an application message (i.e. not a session level message) has been received. If you wish to also handle session level messages, implement @handle_admin@.
+
+@handle_application@ should look something like this...
+<pre><code>
+bool texgw_session_client::handle_application(const unsigned seqnum, const Message *msg)
+{
+   return enforce(seqnum, msg) || msg->process(_router);
+}
+</code></pre>
+
