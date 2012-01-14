@@ -29,7 +29,7 @@ Generated files will by default have the prefix Myfix_. You should choose a pref
     f8c -p texgw -n TEX FIX44.xml
 
 ### d. The generated code
-The follow code is an example of some of the generated code. Notice the namespaces and the use of the prefix. 
+The following code is an example of some of the generated code. Notice the namespaces and the use of the prefix. 
 <pre><code>//-------------------------------------------------------------------------------------------------
 #ifndef _texgw_classes_
 #define _texgw_classes_
