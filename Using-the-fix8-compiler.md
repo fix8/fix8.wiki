@@ -30,9 +30,7 @@ Generated files will by default have the prefix Myfix_. You should choose a pref
 
 ### d. The generated code
 The follow code is an example of some of the generated code. Notice the namespaces and the use of the prefix. 
-<pre>
-<code>
-//-------------------------------------------------------------------------------------------------
+<pre><code>//-------------------------------------------------------------------------------------------------
 #ifndef _texgw_classes_
 #define _texgw_classes_
 namespace FIX8 {
@@ -54,15 +52,12 @@ public:
    virtual bool is_admin() const { return true; }
    static const MsgType& get_msgtype() { return _msgtype; }
 };
-</code>
-</pre>
+</code></pre>
 
 ### e. Automating the build
 In a typical project you'll probably want to put the build commands into a makefile. That way, any time you make changes to the schema the code will be regenerated and built. If you are using `automake`, you can use something like the following:
 
-<pre>
-<code>
-bin_PROGRAMS = texgw
+<pre><code>bin_PROGRAMS = texgw
 INCLUDES = -I$(top_srcdir)/include
 BUILT_SOURCES = texgw_types.hpp texgw_types.cpp texgw_traits.cpp \
                 texgw_router.hpp texgw_classes.hpp texgw_classes.cpp
@@ -86,5 +81,4 @@ if USECOMPRESSION
 texgw_LDFLAGS += -lz
 endif
 
-</code>
-</pre>
+</code></pre>
