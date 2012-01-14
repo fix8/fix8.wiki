@@ -50,7 +50,7 @@ public:
    static const unsigned short _fcnt = 1;
    Heartbeat() : Message(ctx, _msgtype(), _traits, _traits + _fcnt) {}
    virtual ~Heartbeat() {}
-   virtual bool process(Router& rt) const { return (static_cast\<texgw_Router&\>(rt))(this); }
+   virtual bool process(Router& rt) const { return (static_cast<texgw_Router\&>(rt))(this); }
    virtual bool is_admin() const { return true; }
    static const MsgType& get_msgtype() { return _msgtype; }
 };
@@ -58,7 +58,7 @@ public:
 </pre>
 
 ### e. Automating the build
-In a typical project you'll probably want to put the build commands into a makefile. That way, any time you make changes to the schema the code will be regenerated and built. If you are using automake, you can use something like the following:
+In a typical project you'll probably want to put the build commands into a makefile. That way, any time you make changes to the schema the code will be regenerated and built. If you are using `automake`, you can use something like the following:
 
 <pre>
 <code>
