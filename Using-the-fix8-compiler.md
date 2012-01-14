@@ -46,6 +46,7 @@ class Heartbeat : public Message
 {
    static const FieldTrait::TraitBase \_traits[];
    static const MsgType \_msgtype;
+
 public:
    static const unsigned short \_fcnt = 1;
    Heartbeat() : Message(ctx, \_msgtype(), \_traits, \_traits + \_fcnt) {}
@@ -55,12 +56,36 @@ public:
    static const MsgType& get\_msgtype() { return \_msgtype; }
 };
 </code>
-<pre>
+</pre>
 
 ### e. Automating the build
-In a typical project you'll probably want to put the build commands into a makefile. That way, any time you make changes to the schema the code will be regenerated and built. If you are using automake, you can use something like the following:
+In a typical project you'll probably want to put the build commands into a makefile. That way, any time you make changes to the schema the code will be regenerated and built. If you are using @automake@, you can use something like the following:
 
 <pre>
 <code>
+bin_PROGRAMS = texgw
+INCLUDES = -I$(top_srcdir)/include
+BUILT_SOURCES = texgw_types.hpp texgw_types.cpp texgw_traits.cpp \
+                texgw_router.hpp texgw_classes.hpp texgw_classes.cpp
+texgw_SOURCES = texgw.cpp $(BUILT_SOURCES)
+XML_SCHEMA = $(top_srcdir)/schema/FIX44.xml
+CLEANFILES = $(BUILT_SOURCES)
+
+$(BUILT_SOURCES): $(XML_SCHEMA)
+   $(top_srcdir)/compiler/f8c -n TEX -n texgw $(XML_SCHEMA)
+
+.NOTPARALLEL: $(XML_SCHEMA)
+POCO_LIBS = -lPocoFoundation -lPocoNet -lPocoUtil
+GEN_LIBS = -ldl -lrt -lfix8
+TBB_LIBS = -ltbb
+BDB_LIBS = -ldb_cxx
+ALL_LIBS = $(GEN_LIBS) $(POCO_LIBS) $(TBB_LIBS) -L$(top_srcdir)/runtime $(BDB_LIBS)
+
+texgw_LDFLAGS = -rdynamic $(ALL_LIBS)
+
+if USECOMPRESSION
+texgw_LDFLAGS += -lz
+endif
+
 </code>
-<pre>
+</pre>
