@@ -1,4 +1,4 @@
-h3. a. Compiler output
+h2. a. Compiler output
 
 A successful compilation by the f8c compiler will produce 6 files. In our example from "Section 3":https://github.com/dakka/fix8/wiki/Using-the-fix8-compiler, using @texgw@ as our prefix, the following files will have been created:
 
@@ -12,7 +12,13 @@ A successful compilation by the f8c compiler will produce 6 files. In our exampl
 
 Your application needs to include _all_ these files in the build and link.
 
-h3. b. Define your router 
+h3. The metadata context object
+
+The compiler will also produce a class which encapsulates the generated metadata. An instance of this class will reside in your specified namespace: @FIX8::TEX::F8MetaCntx ctx@. An external declaration is made in @texgw_classes.hpp@. When you instantiate your session you will need to pass a reference to this this object to the constructor.
+
+Since the context object is visible within your specified namespace it is possible for an application to support multiple FIX variants as long as they are in separate namespaces.
+
+h2. b. Define your router 
 
 In FIX8 the router class takes a FIX8::Message object and calls the appropriate method to handle the superclassed message object. This method is usually called from within @Session::handle_application@. You would normally override this method and call it yourself (see below).
 
@@ -39,7 +45,7 @@ public:
 };
 </code></pre>
 
-h3. c. Define your session 
+h2. c. Define your session 
 
 You will need to define a session class which must derive from @FIX8::Session@. Depending on whether your fix application is a client (initiator) or a server (acceptor) you will need to select the appropriate constructor.
 
