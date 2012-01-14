@@ -75,6 +75,8 @@ public:
 };
 </code></pre>
 
+h3. Override the framework application message callback
+
 You should override the method @handle_application@. This method will receive a callback from the framework when an application message (i.e. not a session level message) has been received. If you wish to also handle session level messages, implement @handle_admin@.
 
 @handle_application@ should call @Session::enforce@ and if successful, @Message::process@...
