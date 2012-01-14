@@ -14,35 +14,30 @@ Your application needs to include _all_ these files in the build and link.
 
 h3. b. Define your router 
 
-In FIX8 the router class takes a FIX8::Message object and calls the appropriate method to handle the superclassed message object. This method is usually called from within @Session::handle_application@. You would normally override this method and call it yourself.
+In FIX8 the router class takes a FIX8::Message object and calls the appropriate method to handle the superclassed message object. This method is usually called from within @Session::handle_application@. You would normally override this method and call it yourself (see below).
 
-You will need to define a router session class which must derive from the generated router class. In our example above, this class will be @FIX8::TEX::texgw_Router@. Depending on whether your fix application is a client (initiator) or a server (acceptor) you will need to select the appropriate constructor.
+You will need to define a router session class which must derive from the generated router class. In our example above, you would derive from @FIX8::TEX::texgw_Router@. In your class you should provide override methods for the FIX messages you wish to handle. You should also store a reference to your session in this class so that you can use session services.
 
-For a client...
+For example, in our client we wish to handle Execution reports only. So...
+
 <pre><code>
-class texgw_session_client : public FIX8::Session
+class texgw_router_client : public FIX8::TEX::texgw_Router
 {
-   tex_router_client _router;
+   texgw_session_client& _session;
 public:
-   texgw_session_client(const FIX8::F8MetaCntx& ctx, const FIX8::SessionID& sid, FIX8::Persister *persist,
-        FIX8::Logger *logger, FIX8::Logger *plogger) 
-     : Session(ctx, sid, persist, logger, plogger), _router(*this) {}
-
-    bool handle_application(const unsigned seqnum, const FIX8::Message *msg);
+   tex_router_client(texgw_session_client& session) : _session(session) {}
+   virtual bool operator() (const FIX8::TEX::ExecutionReport *msg) const;
 };
 </code></pre>
 
-And a server...
+And in our server, we want to handler NewOrderSingle messages...
 <pre><code>
-class texgw_session_server : public FIX8::Session
+class tex_router_server : public FIX8::TEX::Myfix_Router
 {
-   tex_router_server _router;
+   myfix_session_server& _session;
 public:
-   texgw_session_server(const FIX8::F8MetaCntx& ctx, FIX8::Persister *persist,
-       FIX8::Logger *logger, FIX8::Logger *plogger) 
-    : Session(ctx, persist, logger, plogger), _router(*this) {}
-
-   bool handle_application(const unsigned seqnum, const FIX8::Message *msg);
+   tex_router_server(myfix_session_server& session) : _session(session) {}
+   virtual bool operator() (const FIX8::TEX::NewOrderSingle *msg) const;
 };
 </code></pre>
 
