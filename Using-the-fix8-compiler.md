@@ -56,3 +56,11 @@ public:
 };
 </code>
 <pre>
+
+### e. Automating the build
+In a typical project you'll probably want to put the build commands into a makefile. That way, any time you make changes to the schema the code will be regenerated and built. If you are using automake, you can use something like the following:
+
+<pre>
+<code>
+</code>
+<pre>
