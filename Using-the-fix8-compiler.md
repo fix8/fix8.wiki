@@ -46,7 +46,6 @@ class Heartbeat : public Message
 {
    static const FieldTrait::TraitBase \_traits[];
    static const MsgType \_msgtype;
-
 public:
    static const unsigned short \_fcnt = 1;
    Heartbeat() : Message(ctx, \_msgtype(), \_traits, \_traits + \_fcnt) {}
@@ -56,10 +55,14 @@ public:
    static const MsgType& get\_msgtype() { return \_msgtype; }
 };
 </code>
-</pre>
+<pre>
 
 ### e. Automating the build
-In a typical project you'll probably want to put the build commands into a makefile. That way, any time you make changes to the schema the code will be regenerated and built. If you are using @automake@, you can use something like the following:
+In a typical project you'll probably want to put the build commands into a makefile. That way, any time you make changes to the schema the code will be regenerated and built. If you are using automake, you can use something like the following:
+
+
+### e. Automating the build
+In a typical project you'll probably want to put the build commands into a makefile. That way, any time you make changes to the schema the code will be regenerated and built. If you are using automake, you can use something like the following:
 
 <pre>
 <code>
