@@ -6,3 +6,4 @@ See the following wiki sections for more information:
 # "Installation":https://github.com/dakka/fix8/wiki/Installation
 # "Using the fix8 compiler":https://github.com/dakka/fix8/wiki/Using-the-fix8-compiler
 # "Using the generated code":https://github.com/dakka/fix8/wiki/Using-the-generated-code
+# "Session configuration":https://github.com/dakka/fix8/wiki/Session-configuration
