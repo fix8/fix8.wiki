@@ -30,17 +30,17 @@ For example, in our client we wish to handle Execution reports only. So...
 {
    texgw_session_client& _session;
 public:
-   tex_router_client(texgw_session_client& session) : _session(session) {}
+   texgw_router_client(texgw_session_client& session) : _session(session) {}
    virtual bool operator() (const FIX8::TEX::ExecutionReport *msg) const;
 };
 </code></pre>
 
 And in our server, we want to handler NewOrderSingle messages...
-<pre><code>class tex_router_server : public FIX8::TEX::texgw_Router
+<pre><code>class texgw_router_server : public FIX8::TEX::texgw_Router
 {
    texgw_session_server& _session;
 public:
-   tex_router_server(texgw_session_server& session) : _session(session) {}
+   texgw_router_server(texgw_session_server& session) : _session(session) {}
    virtual bool operator() (const FIX8::TEX::NewOrderSingle *msg) const;
 };
 </code></pre>
