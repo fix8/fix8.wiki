@@ -7,7 +7,7 @@ To build the fix8 compiler, runtime library and test application, follow these s
 ### b. Run configure with the help switch to see available options
     ./configure --help  
 
-You'll probably want to tell configure where you want to install, and enable custom fields
+You'll probably want to tell configure where you want to install, and perhaps enable custom fields (for best performance you don't want custom fields).
 
     ./configure --prefix=/usr/local --enable-customfields
 
