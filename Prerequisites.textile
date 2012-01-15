@@ -1,0 +1,41 @@
+To build and run fix8 you will need the following open-source/free non-commercial versions of these development libraries: 
+
+h2. a. Linux
+
+You need to have a Linux build environment. fix8 may build and run on other *NIX variants but it has not been tested yet. If you get fix8 running on a different platform please tell us!
+
+h2. b. Poco
+
+"Basic edition":http://pocoproject.org/download/index.html
+
+h6. For Ubuntu/deb install Poco with
+
+<pre><code>apt-get install libpoco-dev</code></pre>
+  
+h6. For RHEL/centos install Poco with
+
+<pre><code>yum install poco-devel</code></pre>
+
+h2. c. Intel TBB
+
+"Stable release, OSS.":http://threadingbuildingblocks.org/download.php
+
+h6. For Ubuntu/deb install TBB with
+
+<pre><code>apt-get install libtbb-dev</code></pre>
+  
+h6. For RHEL/centos install TBB with  
+
+<pre><code>yum install tbb</code></pre>
+
+h2. d. Berkeley DB
+
+"Berkeley DB 4.7":http://download.oracle.com/berkeley-db/db-4.7.25.tar.gz
+
+h6. For Ubuntu/deb install BDB with  
+
+<pre><code>apt-get install libdb++-dev</code></pre>
+
+h6. For RHEL/centos install BDB with 
+ 
+<pre><code>yum install libdb-cxx-devel.i686</code></pre>
