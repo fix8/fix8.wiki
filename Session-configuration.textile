@@ -25,55 +25,55 @@ A simple xml configuration file is used to supply the necessary settings for one
 </fix8>
 </code></pre>
 
-h3. The @fix8@ element
+h3. The fix8 element
 
 The entire configuration is enclosed within a single @fix8@ element. You cannot have more than one of these elements. 
 
-h3. The @session@ element
+h3. The session element
 
 Within a @fix8@ element you can define a number of sessions. This element has the following attributes
 
-h6. 1. @name@
+h6. 1. name
 
 The @name@ is used to uniquely identify this session.
 
-h6. 2. @role@
+h6. 2. role
 
 The @role@ can be either @acceptor@ for a FIX server or @initiator@ for a FIX client.
 
-h6. 3. @fix_version@
+h6. 3. fix_version
 
 The @fix_version@ should be set to the FIX version specified in the compiled xml schema. This value is not validated but is there should an application wish to perform this validation itself.
 
-h6. 4. @active@
+h6. 4. active
 
 The @active@ can be either @true@ or @false@. Only active sessions will be loaded. Use this attribute to temporarily disable a session in a set of sessions.
 
-h6. 5. @ip@
+h6. 5. ip
 
 For a client, the @ip@ of the remote server to connect to. For a server, the @ip@ of the listening interface.
 
-h6. 6. @port@
+h6. 6. port
 
 For a client, the @port@ of the remote server to connect to. For a server, the @port@ on the listening interface.
 
-h6. 7. @sender_comp_id@
+h6. 7. sender_comp_id
 
 The @sender_comp_id@ is required to identify firm sending a message.
 
-h6. 8. @target_comp_id@
+h6. 8. target_comp_id
 
 The @terget_comp_id@ is required to identify a receiving firm.
 
-h6. 9. @logname@
+h6. 9. logname
 
 The @logname@ is used to provide the full path of the client logfile.
 
-h6. 10. @protocol_logname@
+h6. 10. protocol_logname
 
 The @protocol_logname@ is used to provide the full path of the client protocol logfile (a log record of the raw inbound/outbound FIX messages.
 
-h6. 11. @persist@
+h6. 11. persist
 
 The @persist@ attribute is used to select the a pre-configured persist strategy for this session (see below).
 
