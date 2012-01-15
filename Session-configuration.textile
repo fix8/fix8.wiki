@@ -77,3 +77,22 @@ h6. 11. persist
 
 The @persist@ attribute is used to select the a pre-configured persist strategy for this session (see below).
 
+h3. The persist element
+
+You can specify one or more @persist@ elements. Sessions then make a reference to a @persist@ element. 
+
+h6. 1. name
+
+The @name@ is used to uniquely identify a persist instance. You can have multiple persist instances of the same or different types. The @persist@ attribute in a session refers to this @name@.
+
+h6. 2. type
+
+The @type@ attribute is used to define the persistence type. Currently supported types are @bdb@ and @mem@.
+
+h6. 3. dir
+
+The @dir@ attribute is used for @dbd@ type persistence and indicates the target directory to locate the database.
+
+h6. 4. db
+
+The @db@ attribute is used for @dbd@ type persistence and indicates the target filename for the database.
