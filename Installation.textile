@@ -1,0 +1,22 @@
+To build the fix8 compiler, runtime library and test application, follow these steps:
+
+h2. a. Extract the tarball and change into the package directory
+
+<pre><code>tar xvzf fix8-0.3.69.tar.gz
+cd fix8-0.3.69
+</code></pre>
+
+h2. b. Run configure with the help switch to see available options
+
+<pre><code>./configure --help</code></pre>
+
+You'll probably want to tell configure where you want to install, and perhaps enable custom fields (for best performance you don't want custom fields).
+
+<pre><code>./configure --prefix=/usr/local --enable-customfields
+</code></pre>
+
+h2. c. Make it
+
+<pre><code>make
+make install
+</code></pre>
