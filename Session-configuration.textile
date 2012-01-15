@@ -24,3 +24,41 @@ A simple xml configuration file is used to supply all the necessary settings for
             type="mem" />
 </fix8>
 </code></pre>
+
+h3. The @fix8@ element
+
+The entire configuration is enclosed within a single @fix8@ element. You cannot have more than one of these elements. This element has the following attributes
+
+h6. 1. @role@
+
+The @role@ can be either @acceptor@ for a FIX server or @initiator@ for a FIX client.
+
+h6. 2. @fix_version@
+
+The @fix_version@ should be set to the FIX version specified in the compiled xml schema. This value is not validated but is there should an application wish to perform this validation itself.
+
+h6. 3. @active@
+
+The @active@ can be either @true@ or @false@. Only active sessions will be loaded. Use this attribute to temporarily disable a session in a set of configuration files.
+
+h6. 1. @role@
+
+The @role@ can be either @acceptor@ for a FIX server or @initiator@ for a FIX client.
+
+h6. 1. @role@
+
+The @role@ can be either @acceptor@ for a FIX server or @initiator@ for a FIX client.
+
+h6. 1. @role@
+
+The @role@ can be either @acceptor@ for a FIX server or @initiator@ for a FIX client.
+
+h6. 1. @role@
+
+The @role@ can be either @acceptor@ for a FIX server or @initiator@ for a FIX client.
+
+h6. 1. @role@
+
+The @role@ can be either @acceptor@ for a FIX server or @initiator@ for a FIX client.
+
+
