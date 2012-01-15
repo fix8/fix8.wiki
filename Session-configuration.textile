@@ -77,6 +77,10 @@ h6. 11. persist
 
 The @persist@ attribute is used to select the a pre-configured persist strategy for this session (see below).
 
+h6. 12. heartbeat_interval
+
+The @heartbeat_interval@ only applies to a server configuration and indicates the heartbeat interval in seconds the server session should use.
+
 h3. The persist element
 
 You can specify one or more @persist@ elements. Sessions then make a reference to a @persist@ element. 
