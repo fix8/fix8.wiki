@@ -1,4 +1,10 @@
-h2. a. The xml configuration file
+h2. a. Introduction
+
+When you have derived your session and router classes, you are ready to setup and create a session. You will need to read your xml configuration and create a number of objects that must be passed to the session constructor.
+
+Once a session has been created, you will then need to create a connection object and either initiate a connection or wait for a client to connect.
+
+h2. b. Loading the xml configuration file
 
 A simple xml configuration file is used to supply the necessary settings for one or more FIX8 sessions.
 
