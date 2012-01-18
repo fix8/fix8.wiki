@@ -4,31 +4,35 @@ When you have derived your session and router classes, you are ready to setup an
 
 Once a session has been created, you will then need to create a connection object and either initiate a connection or wait for a client to connect.
 
-h2. b. Loading the xml configuration file
+h2. b. Setting up a client session
 
-A simple xml configuration file is used to supply the necessary settings for one or more FIX8 sessions.
+The following code establishes a client session with a remote server.
 
-<pre><code><?xml version='1.0' encoding='ISO-8859-1'?>
-<fix8>
-   <session name="DLD1"
-            role="initiator"
-            fix_version="4400"
-            active="true"
-            ip="127.0.0.1"
-            port="11001"
-            sender_comp_id="DLD_TEX"
-            target_comp_id="TEX_DLD"
-            logname="./run/myfix_client.log"
-            protocol_logname="./run/myfix_client_protocol.log"
-            persist="bdb0" />
-
-   <persist name="bdb0"
-            type="bdb" dir="./run"
-            db="myfix_client.db" />
-
-   <persist name="mem0"
-            type="mem" />
-</fix8>
+<pre><code>01    Logger::LogFlags logflags, plogflags;
+02    logflags << Logger::timestamp << Logger::sequence << Logger::thread;
+03    plogflags << Logger::append;
+04    string logname, prot_logname;
+05    Poco::Net::SocketAddress addr;
+06    const string client_conf_file("myfix_client.xml");
+07    Configuration conf(client_conf_file, true);
+08    const XmlEntity *ses(conf.get_session(0));
+09    if (conf.get_role(ses) != Connection::cn_initiator)
+10       throw f8Exception("Invalid role");
+11    GlobalLogger::instance()->send("test fix client starting up...");
+12
+13    sender_comp_id sci;
+14    target_comp_id tci;
+15    const SessionID id(TEX::ctx._beginStr, conf.get_sender_comp_id(ses, sci), conf.get_target_comp_id(ses, tci));
+16    FileLogger log(conf.get_logname(ses, logname), logflags, 2);
+17    FileLogger plog(conf.get_protocol_logname(ses, prot_logname), plogflags, 2);
+18    scoped_ptr<Persister> bdp(conf.create_persister(ses));
+19    myfix_session_client ms(TEX::ctx, id, bdp.get(), &log, &plog);
+20    conf.get_address(ses, addr);
+21    Poco::Net::StreamSocket sock;
+22    GlobalLogger::instance()->send("established connection with server...");
+23    ClientConnection cc(&sock, addr, ms);
+24    ms.start(&cc, false);
+25    ms.stop();
 </code></pre>
 
 h3. The fix8 element
