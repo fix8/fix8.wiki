@@ -42,6 +42,8 @@ MessageBase *gr2(noul->create_group());
 *noul += gr2;
 </code></pre>
 
+The name for all repeating group classes is the name of the field immediately preceding it in the schema which contains the number of repeating elements to follow. In the example above, the field @TEX::NoUnderlyings@ holds the number of repeating sub-messages in @TEX::NewOrderSingle::NoUnderlyings@. 
+
 Each class that contains repeating groups will have a member named @find_group@. This templated method takes the repeating group class name as a template parameter and returns a pointer to @GroupBase@. This pointer is then used for all subsequent actions.
 
 Once you have the @GroupBase@, you can then create a new repeating sub-message, add your fields to this and then add the sub-message to the @GroupBase@.
