@@ -24,5 +24,20 @@ The following statements add some simple fields
 *nos += new TEX::TimeInForce(TEX::TimeInForce_FILLORKILL);
 </code></pre>
 
+Fields are added to a message using the @+= operator@ (you can also use @add_field@). Fields are usually created on the heap and destroyed by fix8 after transmission. You can create fields on the stack or statically and recycle them. See @MSGRECYCLING@ and @--enable-msgrecycle@.
+
 Some fields can be default constructed as well, for example @TEX::TransactTime@ will be default constructed with the current UTC timestamp. Any field that had enumerations defined in the schema will have all those enumerations available as constants. These constants can be used when constructing the field, for example @TEX::TimeInForce_FILLORKILL@.
-This will create an empty new order single message.
+
+h2. d. Add repeating groups
+
+Fix8 has full support for repeating groups. Repeating groups are declared as nested classes within a message class. The following code instantiates a repeating group:
+
+<pre><code>*nos += new TEX::NoUnderlyings(2);
+GroupBase *noul(nos->find_group<TEX::NewOrderSingle::NoUnderlyings>());
+MessageBase *gr1(noul->create_group());
+*gr1 += new TEX::UnderlyingSymbol("BLAH");
+*noul += gr1;
+MessageBase *gr2(noul->create_group());
+*gr2 += new TEX::UnderlyingSymbol("FOO");
+*noul += gr2;
+</code></pre>
