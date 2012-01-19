@@ -30,7 +30,7 @@ Some fields can be default constructed as well, for example @TEX::TransactTime@ 
 
 h2. d. Add repeating groups
 
-Fix8 has full support for repeating groups. Repeating groups are declared as nested classes within a message class. The following code instantiates a repeating group:
+Fix8 has full support for repeating groups. Repeating groups are declared as nested classes within a message class. The following code instantiates a repeating group and adds two repeating sub-messages:
 
 <pre><code>*nos += new TEX::NoUnderlyings(2);
 GroupBase *noul(nos->find_group<TEX::NewOrderSingle::NoUnderlyings>());
