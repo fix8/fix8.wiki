@@ -4,6 +4,8 @@ When you have derived your session and router classes, you are ready to setup an
 
 Once a session has been created, you will then need to create a connection object and either initiate a connection or wait for a client to connect.
 
+See the client/server example @myfix.cpp@ for the full source.
+
 h2. b. Setting up a client session
 
 The following code establishes a client session with a remote server.
