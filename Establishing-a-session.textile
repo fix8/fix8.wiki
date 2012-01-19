@@ -35,9 +35,9 @@ The following code establishes a client session with a remote server.
 25    ms.stop();
 </code></pre>
 
-h3. The fix8 element
+h3. Lines 01-03
 
-The entire configuration is enclosed within a single @fix8@ element. You cannot have more than one of these elements. 
+Create and setup @Logger::LogFlags@ objects. For our session log, we have specified that we want to log a timestamp, the sequence number and the thread id of the source message; for our FIX protocol log we have specified that we want to append the existing log if present. Since the protocol log is just a raw record of the FIX session. 
 
 h3. The session element
 
