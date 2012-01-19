@@ -2,7 +2,7 @@ To build and run fix8 you will need the following open-source/free non-commercia
 
 h2. a. Linux
 
-You need to have a Linux build environment. fix8 may build and run on other *NIX variants but it has not been tested yet. If you get fix8 running on a different platform please tell us!
+You need to have a Linux build environment on an Intel/AMD platform. fix8 may build and run on other @*NIX@ variants but it has not been tested yet. If you get fix8 running on a different platform please tell us!
 
 h2. b. Poco
 
