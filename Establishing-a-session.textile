@@ -73,4 +73,4 @@ Get the remote server address and initialise the connection object.
 
 h3. Lines 24-25
 
-Start the session. A connection attempt will made and if successful, a FIX session will be started (including logon, sequence number semantics and heartbeating).
+Start the session. A connection attempt will made and if successful, a FIX session will be started (including logon, sequence number semantics and heartbeating). The @stop()@ method should be called before exiting to ensure proper session shutdown.
