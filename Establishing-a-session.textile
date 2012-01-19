@@ -74,3 +74,35 @@ Get the remote server address and initialise the connection object.
 h3. Lines 24-25
 
 Start the session. A connection attempt will made and if successful, a FIX session will be started (including logon, sequence number semantics and heartbeating). The @stop()@ method should be called before exiting to ensure proper session shutdown.
+
+h2. c. Setting up a listening server
+
+The steps to setup a server are very similar to the client. The following code establishes a client session with a remote server.
+
+<pre><code>01    Logger::LogFlags logflags, plogflags;
+02    logflags << Logger::timestamp << Logger::sequence << Logger::thread;
+03    plogflags << Logger::append;
+04    string logname, prot_logname;
+05    Poco::Net::SocketAddress addr;
+06    const string server_conf_file("myfix_server.xml");
+07    Configuration conf(server_conf_file, true);
+08    const XmlEntity *ses(conf.get_session(0));
+09    if (conf.get_role(ses) != Connection::cn_acceptor)
+10       throw f8Exception("Invalid role");
+11    GlobalLogger::instance()->send("test fix server starting up...");
+12
+13    FileLogger log(conf.get_logname(ses, logname), logflags, 2);
+14    FileLogger plog(conf.get_protocol_logname(ses, prot_logname), plogflags, 2);
+15    scoped_ptr<Persister> bdp(conf.create_persister(ses));
+16    myfix_session_server ms(TEX::ctx, id, bdp.get(), &log, &plog);
+17    conf.get_address(ses, addr);
+18    Poco::Net::ServerSocket ss(addr);
+19    Poco::Net::SocketAddress claddr;
+20    Poco::Net::StreamSocket sock(ss.acceptConnection(claddr));
+21    GlobalLogger::instance()->send("client connection established...");
+22    ServerConnection sc(&sock, ms, conf.get_heartbeat_interval(ses));
+23    ms.start(&sc, false);
+24    while (!term_received)
+25        sleep(1);
+26    ms.stop();
+</code></pre>
