@@ -2,9 +2,13 @@ Fix8 is a modern FIX framework built around an xml schema compiler and runtime l
 
 See the following wiki sections for more information:
 
+h2. A. Getting started
+
 # "Prerequistites":https://github.com/dakka/fix8/wiki/Prerequisites
 # "Installation":https://github.com/dakka/fix8/wiki/Installation
 # "Using the fix8 compiler":https://github.com/dakka/fix8/wiki/Using-the-fix8-compiler
 # "Using the generated code":https://github.com/dakka/fix8/wiki/Using-the-generated-code
 # "Establishing a session":https://github.com/dakka/fix8/wiki/Establishing-a-session
 # "Session configuration":https://github.com/dakka/fix8/wiki/Session-configuration
+
+h2. B. Your fix8 application
