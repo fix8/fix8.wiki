@@ -119,4 +119,4 @@ When an inbound connection has been made, initialise the server connection objec
 
 h3. Lines 23-24
 
-Start the session. A connection attempt will made and if successful, a FIX session will be started (including logon, sequence number semantics and heartbeating). The @stop()@ method should be called before exiting to ensure proper session shutdown.
+Start the session. A FIX session will be started (including logon, sequence number semantics and heartbeating). The @stop()@ method should be called before exiting to ensure proper session shutdown.
