@@ -12,3 +12,5 @@ h2. A. Getting started
 # "Session configuration":https://github.com/dakka/fix8/wiki/Session-configuration
 
 h2. B. Your fix8 application
+
+# "Constructing a new message":https://github.com/dakka/fix8/wiki/Constructing-a-new-message
