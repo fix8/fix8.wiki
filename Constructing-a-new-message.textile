@@ -1,0 +1,28 @@
+h2. a. Introduction
+
+As the compiler has done most of the hard work already, creating a message and adding fields is very simple.
+
+h2. b. Instantiate the message
+
+The following statement creates a new order single message. Note that the class is within the designated namespace we determined when we ran the compiler.
+
+<pre><code>TEX::NewOrderSingle *nos(new TEX::NewOrderSingle);
+</code></pre>
+
+This will create an empty new order single message.
+
+h2. c. Add simple fields
+
+Adding simple fields is also very straight forward. All the FIX field types found in your schema are available as unique strongly typed classes. For each of these types, the underlying fundamental type can be supplied to the constructor.
+
+The following statements add some simple fields
+
+<pre><code>*nos += new TEX::TransactTime;
+*nos += new TEX::Symbol("BHP");
+*nos += new TEX::OrdType(TEX::OrdType_LIMIT);
+*nos += new TEX::Side(TEX::Side_BUY);
+*nos += new TEX::TimeInForce(TEX::TimeInForce_FILLORKILL);
+</code></pre>
+
+Some fields can be default constructed as well, for example @TEX::TransactTime@ will be default constructed with the current UTC timestamp. Any field that had enumerations defined in the schema will have all those enumerations available as constants. These constants can be used when constructing the field, for example @TEX::TimeInForce_FILLORKILL@.
+This will create an empty new order single message.
