@@ -2,7 +2,7 @@ h2. a. Introduction
 
 The compiler has done most of the hard work already, so receiving a message and extracting fields is very simple.
 
-h2. b. Using FIX8::Message::process and the FIX8::Router to call your message handler
+h2. b. Using @FIX8::Message::process@ and the @FIX8::Router@ to call your message handler
 
 The following statement creates a new order single message. Note that the class is within the designated namespace we determined when we ran the compiler.
 
