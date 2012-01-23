@@ -36,7 +36,8 @@ if (grnoul)
    for (size_t cnt(0); cnt < grnoul->size(); ++cnt)
    {
       TEX::UnderlyingSymbol unsym;
-      grnoul->get_element(cnt)->get(unsym);
+      MessageBase *me(grnoul->get_element(cnt));
+      me->get(unsym);
       cout << "Underlying symbol:" << unsym << endl;
    }
 }
