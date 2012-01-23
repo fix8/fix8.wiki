@@ -4,7 +4,7 @@ The compiler has done most of the hard work already, so receiving a message and 
 
 h2. b. Using @FIX8::Message::process@ and the @FIX8::Router@ to call your message handler
 
-The following statement creates a new order single message. Note that the class is within the designated namespace we determined when we ran the compiler.
+As we saw in "Using the generated code":https://github.com/dakka/fix8/wiki/Using-the-generated-code by deriving your router from the generated router class and calling @Message::process@ from @Session::handle_application@ you can direct inbound messages to your message handlers.
 
 <pre><code>TEX::NewOrderSingle *nos(new TEX::NewOrderSingle);
 </code></pre>
