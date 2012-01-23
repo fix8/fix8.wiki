@@ -17,7 +17,7 @@ As described in our example previously we can need to provide an overloaded meth
 
 h2. c. Extracting individual fields
 
-To extract or use a Fix8 generated field type, declare an instance of the type you want and then call @Message::get()@ with a reference to the instance.
+To extract or use a Fix8 generated field type, declare an instance of the type you want and then call @MessageBase::get()@ with a reference to the instance.
 
 <pre><code>TEX::OrderQty qty;
 msg->get(qty);
@@ -28,7 +28,7 @@ cout << "Order qty:" << qty() << endl;
 
 h2. d. Extracting repeating groups
 
-To extract or use a Fix8 generated repeating group, get a pointer to the associated @GroupBase@ object using @Message::find_group()@. This template function takes the group class name as a template paramater. If the result is non-zero, you can then proceed to extract the individual repeating groups and their fields.
+To extract or use a Fix8 generated repeating group, get a pointer to the associated @GroupBase@ object using @Message::find_group()@. This template function takes the group typename as a template parameter. If the result is non-zero, you can then proceed to extract the individual repeating groups and their fields.
 
 <pre><code>const GroupBase *grnoul(msg->find_group<TEX::NewOrderSingle::NoUnderlyings>());
 if (grnoul)
