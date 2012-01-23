@@ -38,7 +38,7 @@ if (grnoul)
       TEX::UnderlyingSymbol unsym;
       MessageBase *me(grnoul->get_element(cnt));
       me->get(unsym);
-      cout << "Underlying symbol:" << unsym << endl;
+      cout << "Underlying symbol:" << unsym() << endl;
    }
 }
 </code></pre>
