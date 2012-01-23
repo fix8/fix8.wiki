@@ -14,7 +14,7 @@ Your application needs to include _all_ these files in the build and link.
 
 h3. The metadata context object
 
-The compiler will also produce a class which encapsulates the generated metadata. An instance of this class will reside in your specified namespace: @FIX8::TEX::F8MetaCntx ctx@. An external declaration is made in @texgw_classes.hpp@. When you instantiate your session you will need to pass a reference to this this object to the constructor.
+The compiler will also produce a class which encapsulates the generated metadata. An instance of this class will reside in your specified namespace, for example: @FIX8::TEX::F8MetaCntx ctx@. An external declaration is made in @texgw_classes.hpp@. When you instantiate your session you will need to pass a reference to this object to the constructor.
 
 Since the context object is visible within your specified namespace it is possible for an application to support multiple FIX variants as long as they are in separate namespaces.
 
