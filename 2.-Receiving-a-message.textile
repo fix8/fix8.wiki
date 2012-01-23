@@ -6,51 +6,40 @@ h2. b. Using @FIX8::Message::process@ and the @FIX8::Router@ to call your messag
 
 As we saw in "Using the generated code":https://github.com/dakka/fix8/wiki/Using-the-generated-code by deriving your router from the generated router class and calling @Message::process@ from @Session::handle_application@ you can direct inbound messages to your message handlers.
 
-<pre><code>TEX::NewOrderSingle *nos(new TEX::NewOrderSingle);
+As described in our example previously we can need to provide an overloaded method to handle messages we are interested in. One of those messages in our example was @NewOrderSingle@ ...
+
+<pre><code>bool tex_router_server::operator() (const TEX::NewOrderSingle *msg) const
+{
+.
+.
+.
 </code></pre>
 
-This will create an empty new order single message.
+h2. c. Extracting individual fields
 
-h2. c. Add simple fields
+To extract or use a Fix8 generated field type, declare an instance of the type you want and then call @Message::get()@ with a reference to the instance.
 
-Adding simple fields is also very straight forward. All the FIX field types found in your schema are available as unique strongly typed classes. For each of these types, the underlying fundamental type can be supplied to the constructor.
-
-The following statements add some simple fields
-
-<pre><code>*nos += new TEX::TransactTime;
-*nos += new TEX::Symbol("BHP");
-*nos += new TEX::OrdType(TEX::OrdType_LIMIT);
-*nos += new TEX::Side(TEX::Side_BUY);
-*nos += new TEX::TimeInForce(TEX::TimeInForce_FILLORKILL);
+<pre><code>TEX::OrderQty qty;
+msg->get(qty);
+cout << "Order qty:" << qty() << endl;
 </code></pre>
 
-Fields are added to a message using the @+= operator@ (you can also use @add_field@). Fields are usually created on the heap and destroyed by fix8 after transmission. You can create fields on the stack or statically and recycle them. See @MSGRECYCLING@ and @--enable-msgrecycle@.
+@MessageBase::get()@ will return @true@ if the field was present and it was extracted correctly. Once extracted you can access the underlying type using the function operator. In the example above, the underlying type of @TEX::OrderQty@ is @double@. The order quantity as a @double@ will be inserted into @cout@.
 
-Some fields can be default constructed as well, for example @TEX::TransactTime@ will be default constructed with the current UTC timestamp. Any field that had enumerations defined in the schema will have all those enumerations available as constants. These constants can be used when constructing the field, for example @TEX::TimeInForce_FILLORKILL@.
+h2. d. Extracting repeating groups
 
-h2. d. Add repeating groups
+To extract or use a Fix8 generated repeating group, get a pointer to the associated @GroupBase@ object using @Message::find_group()@. This template function takes the group class name as a template paramater. If the result is non-zero, you can then proceed to extract the individual repeating groups and their fields.
 
-Fix8 has full support for repeating groups. Repeating groups are declared as nested classes within a message class. The following code instantiates a repeating group and adds two repeating sub-messages:
-
-<pre><code>*nos += new TEX::NoUnderlyings(2);
-GroupBase *noul(nos->find_group<TEX::NewOrderSingle::NoUnderlyings>());
-MessageBase *gr1(noul->create_group());
-*gr1 += new TEX::UnderlyingSymbol("BLAH");
-*noul += gr1;
-MessageBase *gr2(noul->create_group());
-*gr2 += new TEX::UnderlyingSymbol("FOO");
-*noul += gr2;
+<pre><code>const GroupBase *grnoul(msg->find_group<TEX::NewOrderSingle::NoUnderlyings>());
+if (grnoul)
+{
+   for (size_t cnt(0); cnt < grnoul->size(); ++cnt)
+   {
+      TEX::UnderlyingSymbol unsym;
+      grnoul->get_element(cnt)->get(unsym);
+      cout << "Underlying symbol:" << unsym << endl;
+   }
+}
 </code></pre>
 
-The name for all repeating group classes is the name of the field immediately preceding it in the schema which contains the number of repeating elements to follow. In the example above, the field @TEX::NoUnderlyings@ holds the number of repeating sub-messages in @TEX::NewOrderSingle::NoUnderlyings@. 
-
-Each class that contains repeating groups will have a member named @find_group@. This templated method takes the repeating group class name as a template parameter and returns a pointer to @GroupBase@. This pointer is then used for all subsequent actions.
-
-Once you have the @GroupBase@, you can then create a new repeating sub-message, add your fields to this and then add the sub-message to the @GroupBase@.
-
-h2. e. Send the message
-
-Once you have finished constructing your message you can transfer it to the framework for transmission.
- 
-<pre><code>_session.send(nos);
-</code></pre>
+Loop through the repeating elements, using @GroupBase::size()@ to indicate the number of repeating elements. Declare an instance of the field you wish to extract and call @GroupBase::get_element(n)@. With this pointer call @MessageBase::get()@ as above to extract the field.
