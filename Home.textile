@@ -14,3 +14,4 @@ h2. A. Getting started
 h2. B. Your fix8 application
 
 # "Constructing a new message":https://github.com/dakka/fix8/wiki/Constructing-a-new-message
+# "Receiving a message":https://github.com/dakka/fix8/wiki/2.-Receiving-a-message
