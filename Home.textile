@@ -22,5 +22,5 @@ h2. A. Getting started
 h2. B. Your fix8 application
 
 # "Constructing a new message":https://github.com/dakka/fix8/wiki/Constructing-a-new-message
-# "Receiving a message":https://github.com/dakka/fix8/wiki/2.-Receiving-a-message
-# "Using the loggers":https://github.com/dakka/fix8/wiki/3.-Using-the-loggers
+# "Receiving a message":https://github.com/dakka/fix8/wiki/Receiving-a-message
+# "Using the loggers":https://github.com/dakka/fix8/wiki/Using-the-loggers
