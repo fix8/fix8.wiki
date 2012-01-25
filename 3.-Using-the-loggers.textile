@@ -11,10 +11,10 @@ h3. a.1 Logflags
 All the logger classes take at least one parameter - @Logger::LogFlags@. This enumerated bitset (@ebitset@) provides a way to select logging options and behaviour. These are described as follows:
 
 |_. Flag name |_. Description |_. Relevance |
-|@append@|If file exists, do not truncate| FileLogger |
+|@append@|If file exists, do not truncate| @FileLogger@ |
 |@timestamp@|Prefix message with a timestamp in the format @YYYY-MM-DD HH:MM::SS.nnnnnnnnn@ e.g. @2012-01-25 23:10:47.530656051@| __any__ |
 |@sequence@|Prefix message with a 7 digit log sequence number| __any__|
-|@compress@|Gzip compress the logfile; will apend @.gz@ to the filename| FileLogger |
+|@compress@|Gzip compress the logfile; will apend @.gz@ to the filename| @FileLogger@ |
 |@thread@|Prefix message with a thread identifier (@A-Z@) | __any__|
 
 You can set bits on an @ebitset@ object using the inserter operator. The following example turns on soe of the above settings:
