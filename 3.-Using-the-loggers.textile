@@ -34,7 +34,11 @@ This is the most useful of the loggers and logs messages to a file target or a @
 <pre><code>FileLogger(const std::string& pathname, const LogFlags flags, const unsigned rotnum=rotation_default);
 </code></pre>
 
+h6. Rotation
+
 Log rotation follows the @*NIX@ convention, appending an index to the current logfile, shifting down any logfiles with the same filename. The last file (the rotation count) if present is deleted. The default rotation count is 5. To perform a rotation, call @Logger::rotate()@. 
+
+h6. Using pipes
 
 To open a pipe instead of a file, you have two prefix options. The first @!@ selects @popen@:
 
@@ -45,6 +49,23 @@ The second @|@ selects @cfpopen@ ^1^ which is a @popen@ replacement for POSIX 2 
 
 <pre><code>FileLogger log("|/usr/bin/less", Logger::LogFlags() << Logger::timestamp << Logger::sequence << Logger::thread);
 </code></pre>
+
+h3. a.4 The @SingleLogger@ class
+
+This class provides a singleton logger. It should be declared at global scope and will guarantee that only one instance of the logger will exist. It is thread safe and provides all the functionality of @FileLogger@.
+
+Because of the necessity to declare certain static members, you will need to declare the following members at global scope in a compilation unit. Lets assume you want to call your logfile name to be @glob_filename@:
+
+<pre><code>char glob_filename[FIX8::max_global_filename_length] = { "your_global_filename.log" };
+
+template<>
+tbb::atomic<FIX8::SingleLogger<glob_filename> *> FIX8::Singleton<FIX8::SingleLogger<glob_filename> >::_instance
+   = tbb::atomic<FIX8::SingleLogger<glob_filename> *>();
+
+template<>
+tbb::mutex FIX8::Singleton<FIX8::SingleLogger<glob_filename> >::_mutex = tbb::mutex();
+</code></pre>
+ 
 
 h2. b. @FIX8:Session@ logging requirements
 
