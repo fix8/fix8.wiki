@@ -8,12 +8,12 @@ The fix8 logger classes all derive from @FIX8::Logger@. By default, this class l
 
 All the logger classes take at least one parameter - @Logger::LogFlags@. This enumerated bitset provides a way to select logging options and behaviour. These are described as follows:
 
-|_. Flag name |_. Description | Relevance |
+|_. Flag name |_. Description |_. Relevance |
 |@append@|If file exists, do not truncate| FileLogger |
-|@timestamp@|Prefix message with a timestamp in the format @YYYY-MM-DD HH:MM::SS.nnnnnnnnn@ e.g. @2012-01-25 23:10:47.530656051@| All |
-|@sequence@|Prefix message with a 7 digit log sequence number| All |
+|@timestamp@|Prefix message with a timestamp in the format @YYYY-MM-DD HH:MM::SS.nnnnnnnnn@ e.g. @2012-01-25 23:10:47.530656051@| __any__ |
+|@sequence@|Prefix message with a 7 digit log sequence number| __any__|
 |@compress@|Gzip compress the logfile; will apend @.gz@ to the filename| FileLogger |
-|@thread@|Prefix message with a thread identifier (A-Z) | All |
+|@thread@|Prefix message with a thread identifier (@A-Z@) | __any__|
 
 
 h2. b. @FIX8:Session@ logging requirements
