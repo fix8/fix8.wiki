@@ -30,3 +30,5 @@ h2. B. Your fix8 application
 h2. C. Advanced features
 
 # "Using custom fields":https://github.com/dakka/fix8/wiki/Using-custom-fields
+# "Message recycling":https://github.com/dakka/fix8/wiki/Message-recycling
+
