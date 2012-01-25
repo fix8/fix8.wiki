@@ -23,7 +23,7 @@ Your session can send messages to this logger using @Session::log()@, for exampl
 ms.log("An example log message");
 </code></pre>
 
-You can choose to not have a session logger by passing 0 to the constructor for this parameter.
+Your session can send messages to this logger using @Session::plog()@. You can choose to not have a session logger by passing 0 to the constructor for this parameter.
 
 h3. The Protocol logger
 
