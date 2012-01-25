@@ -2,6 +2,12 @@ h2. a. Introduction
 
 Fix8 provides a number of useful, high performance logging classes. All are designed to minimise cpu load on the critical execution path, operating asynchronously with lock-free queues.
 
+h2. a. The logger classes
+
+The fix8 logger classes all derive from @FIX8::Logger@. By default, this class logs everything to @cout@. This is probably not very useful however it is a complete asynchronous thread delegated logging metaphor.
+
+All the logger classes take at least one parameter - @Logger::LogFlags@. This enumerated bitset provides a way to select logging options and behaviour. These are described as follows:
+
 h2. b. @FIX8:Session@ logging requirements
 
 In "Establishing a session":https://github.com/dakka/fix8/wiki/Establishing-a-session we saw that when you create a session, two of the constructor parameters are pointers to FIX8::Logger objects. In our example, we had previously instantiated two @FIX8::FileLogger@ objects, the addresses of which were passed to the session constructors.
