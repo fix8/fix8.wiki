@@ -8,3 +8,17 @@ In "Establishing a session":https://github.com/dakka/fix8/wiki/Establishing-a-se
 
 h3. The Session logger
 
+The session logger logs messages that pertain to the currently active session. Fix8 will automatically log certain messages, for example:
+
+<pre><code>0000001 A 2012-01-25 14:47:49.918539305 Starting session
+0000002 A 2012-01-25 14:47:49.919373790 Connection successful
+0000003 A 2012-01-25 14:47:49.919861574 Session connected
+0000004 A 2012-01-25 14:47:49.920108819 Last sent: 132, last received: 1320
+0000005 B 2012-01-25 14:47:49.925730067 Heartbeat interval is 5
+</code></pre>
+
+Your session can send messages to this logger using @Session::log()@, for example:
+
+<pre><code>myfix_session_client ms(TEX::ctx, id, bdp.get(), &log, &plog);
+ms.log("An example log message");
+</code></pre>
