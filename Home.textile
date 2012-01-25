@@ -24,3 +24,7 @@ h2. B. Your fix8 application
 # "Constructing a new message":https://github.com/dakka/fix8/wiki/Constructing-a-new-message
 # "Receiving a message":https://github.com/dakka/fix8/wiki/Receiving-a-message
 # "Using the loggers":https://github.com/dakka/fix8/wiki/Using-the-loggers
+
+h3. C. Advanced features
+
+# "Using custom fields":https://github.com/dakka/fix8/wiki/Using-custom-fields
