@@ -8,6 +8,14 @@ The fix8 logger classes all derive from @FIX8::Logger@. By default, this class l
 
 All the logger classes take at least one parameter - @Logger::LogFlags@. This enumerated bitset provides a way to select logging options and behaviour. These are described as follows:
 
+|_. Flag name |_. Description |
+|@append@|If file exists, do not truncate|
+|@timestamp@|Prefix message with a timestamp in the format @YYYY-MM-DD HH:MM::SS.nnnnnnnnn@ e.g. @2012-01-25 23:10:47.530656051@|
+|@sequence@|Prefix message with a 7 digit log sequence number|
+|@compress@|Message field trait tables|
+|@thread@|Prefix message with a thread identifier (A-Z) |
+
+
 h2. b. @FIX8:Session@ logging requirements
 
 In "Establishing a session":https://github.com/dakka/fix8/wiki/Establishing-a-session we saw that when you create a session, two of the constructor parameters are pointers to FIX8::Logger objects. In our example, we had previously instantiated two @FIX8::FileLogger@ objects, the addresses of which were passed to the session constructors.
