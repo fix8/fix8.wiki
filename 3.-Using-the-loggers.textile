@@ -6,7 +6,9 @@ h2. a. The logger classes
 
 The fix8 logger classes all derive from @FIX8::Logger@. By default, this class logs everything to @cout@. This is probably not very useful however it is a complete asynchronous thread delegated logging metaphor.
 
-All the logger classes take at least one parameter - @Logger::LogFlags@. This enumerated bitset provides a way to select logging options and behaviour. These are described as follows:
+h3. a.1 Logflags
+
+All the logger classes take at least one parameter - @Logger::LogFlags@. This enumerated bitset (@ebitset@) provides a way to select logging options and behaviour. These are described as follows:
 
 |_. Flag name |_. Description |_. Relevance |
 |@append@|If file exists, do not truncate| FileLogger |
@@ -15,12 +17,40 @@ All the logger classes take at least one parameter - @Logger::LogFlags@. This en
 |@compress@|Gzip compress the logfile; will apend @.gz@ to the filename| FileLogger |
 |@thread@|Prefix message with a thread identifier (@A-Z@) | __any__|
 
+You can set bits on an @ebitset@ object using the inserter operator. The following example turns on soe of the above settings:
+
+<pre><code>Logger::LogFlags logflags;
+logflags << Logger::timestamp << Logger::sequence << Logger::thread;
+</code></pre>
+
+h3. a.2 The @GenericLogger@ class
+
+This class provides identical behaviour to @Logger@ except that you can specify the @std::ostream@ target. If you want to log to a customised @ostream@ target, use this class.
+
+h3. a.3 The @FileLogger@ class
+
+This is the most useful of the loggers and logs messages to a file target or a @*NIX@ pipe. It also provides built-in logfile rotation.
+
+<pre><code>FileLogger(const std::string& pathname, const LogFlags flags, const unsigned rotnum=rotation_default);
+</code></pre>
+
+Log rotation follows the @*NIX@ convention, appending an index to the current logfile, shifting down any logfiles with the same filename. The last file (the rotation count) if present is deleted. The default rotation count is 5. To perform a rotation, call @Logger::rotate()@. 
+
+To open a pipe instead of a file, you have two prefix options. The first @!@ selects @popen@:
+
+<pre><code>FileLogger log("!/usr/bin/less", Logger::LogFlags() << Logger::timestamp << Logger::sequence << Logger::thread);
+</code></pre>
+
+The second @|@ selects @cfpopen@ ^1^ which is a @popen@ replacement for POSIX 2 avoiding a shell piggyback. This is the preferred pipe method:
+
+<pre><code>FileLogger log("|/usr/bin/less", Logger::LogFlags() << Logger::timestamp << Logger::sequence << Logger::thread);
+</code></pre>
 
 h2. b. @FIX8:Session@ logging requirements
 
 In "Establishing a session":https://github.com/dakka/fix8/wiki/Establishing-a-session we saw that when you create a session, two of the constructor parameters are pointers to FIX8::Logger objects. In our example, we had previously instantiated two @FIX8::FileLogger@ objects, the addresses of which were passed to the session constructors.
 
-h3. The Session logger
+h3. b.1 The Session logger
 
 The session logger logs messages that pertain to the currently active session. Fix8 will automatically log certain messages, for example:
 
@@ -39,7 +69,7 @@ ms.log("An example log message");
 
 You can choose to not have a session logger by passing 0 to the constructor for this parameter.
 
-h3. The Protocol logger
+h3. b.2 The Protocol logger
 
 The protocol logger logs every inbound and outbound FIX message. These are the raw messages sent and received from the socket, for example:
 
@@ -52,3 +82,5 @@ The protocol logger logs every inbound and outbound FIX message. These are the r
 </code></pre>
 
 Your session can send messages to this logger using @Session::plog()@. You can choose to not have a protocol logger by passing 0 to the constructor for this parameter.
+
+1. See "cfengine":http://cfengine.com/
