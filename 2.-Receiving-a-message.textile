@@ -20,11 +20,16 @@ h2. c. Extracting individual fields
 To extract or use a Fix8 generated field type, declare an instance of the type you want and then call @MessageBase::get()@ with a reference to the instance.
 
 <pre><code>TEX::OrderQty qty;
-msg->get(qty);
-cout << "Order qty:" << qty() << endl;
+if (msg->get(qty))
+   cout << "Order qty (copy):" << qty() << endl;
+
+if (msg->has<TEX::OrderQty>())
+   cout << "Order qty (in place):" << msg->get<TEX::OrderQty>()->get() << endl;
 </code></pre>
 
 @MessageBase::get()@ will return @true@ if the field was present and it was extracted correctly. Once extracted you can access the underlying type using the function operator. In the example above, the underlying type of @TEX::OrderQty@ is @double@. The order quantity as a @double@ will be inserted into @cout@.
+
+You can also access the value directly without copying as shown above. You will need to check that the field is present before using this method.
 
 h2. d. Extracting repeating groups
 
