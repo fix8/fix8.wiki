@@ -54,6 +54,27 @@ h3. a.4 The @SingleLogger@ class
 
 This class provides a singleton logger. It should be declared at global scope and will guarantee that only one instance of the logger will exist. It is thread safe and provides all the functionality of @FileLogger@.
 
+The framework already defines one global logger for you to use; the following typedef has been defined:
+
+<pre><code>extern char glob_log0[max_global_filename_length];
+typedef SingleLogger<glob_log0> GlobalLogger;
+</code></pre>
+
+h6. Set the global filename
+
+The global filename should be set when your application starts up:
+
+<pre><code>std::string my_filename("global.log");
+FIX8::GlobalLogger::set_global_filename(my_filename);
+</code></pre>
+
+h6. Logging to the global logger
+
+<pre><code>FIX8::GlobalLogger::log("this is a test message");
+</code></pre> 
+
+h6. Using your own @SingleLogger@
+
 Because of the necessity to declare certain static members, you will need to declare the following members at global scope in a compilation unit. Lets assume you want to call your logfile name to be @glob_filename@:
 
 <pre><code>char glob_filename[FIX8::max_global_filename_length] = { "your_global_filename.log" };
