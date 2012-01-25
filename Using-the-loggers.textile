@@ -87,6 +87,11 @@ template<>
 tbb::mutex FIX8::Singleton<FIX8::SingleLogger<glob_filename> >::_mutex = tbb::mutex();
 </code></pre>
  
+You'll probably find it easier to declare your own typedef as above:
+
+<pre><code>char my_glob_log[FIX8::max_global_filename_length];
+typedef FIX8::SingleLogger<my_glob_log> MyGlobalLogger;
+</code></pre>
 
 h2. b. @FIX8:Session@ logging requirements
 
