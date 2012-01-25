@@ -10,6 +10,8 @@ Please note this is still in __beta__.
 
 See the following wiki sections for more information:
 
+***
+
 h2. A. Getting started
 
 # "Prerequistites":https://github.com/dakka/fix8/wiki/Prerequisites
@@ -25,6 +27,6 @@ h2. B. Your fix8 application
 # "Receiving a message":https://github.com/dakka/fix8/wiki/Receiving-a-message
 # "Using the loggers":https://github.com/dakka/fix8/wiki/Using-the-loggers
 
-h3. C. Advanced features
+h2. C. Advanced features
 
 # "Using custom fields":https://github.com/dakka/fix8/wiki/Using-custom-fields
