@@ -2,11 +2,11 @@ h2. a. Introduction
 
 The Fix8 @Message@ classes provide built-in printer methods which verbosely format FIX messages for display or logging.
 
-h2. b. @MessageBase::print()@
+h2. b. @MessageBase::print(std::ostream& os)@
 
 This is the core printer function. It will traverse message and verbosely print out each field. If there are repeating groups, these will also be printed. 
 
-h2. c. @Message::print()@
+h2. c. @Message::print(std::ostream& os)@
 
 Will call @MessageBase::print()@ for the __header__, __body__ and __trailer__ of a complete FIX message.
 
