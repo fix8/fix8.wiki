@@ -2,10 +2,62 @@ h2. a. Introduction
 
 The Fix8 @Message@ classes provide built-in printer methods which verbosely format FIX messages for display or logging.
 
-h2. a. The logger classes
+h2. b. @MessageBase::print()@
 
-The fix8 logger classes all derive from @FIX8::Logger@. By default, this class logs everything to @cout@. This is probably not very useful however it is a complete asynchronous thread delegated logging metaphor.
+This is the core printer function. It will traverse message and verbosely print out each field. If there are repeating groups, these will also be printed. 
 
-h3. a.1 Logflags
+h2. c. @Message::print()@
 
-All the logger classes take at least one parameter - @Logger::LogFlags@. This enumerated bitset (@ebitset@) provides a way to select logging options and behaviour. These are described as follows:
+Will call @MessageBase::print()@ for the __header__, __body__ and __trailer__ of a complete FIX message.
+
+<pre><code>bool tex_router_server::operator() (const TEX::NewOrderSingle *msg) const
+{
+    msg->print(cout);
+.
+.
+.
+</code></pre>
+
+Will produce something like the following:
+
+<pre><code>header ("header")
+   BeginString (8): FIX.4.4
+   BodyLength (9): 147
+   MsgType (35): NEWORDERSINGLE (D)
+   SenderCompID (49): DLD_TEX
+   TargetCompID (56): TEX_DLD
+   MsgSeqNum (34): 55
+   SendingTime (52): 20120126-04:07:01
+NewOrderSingle ("D")
+   ClOrdID (11): ord1
+   OrderQty (38): 7306
+   Symbol (55): BHP
+   NoUnderlyings (711): 2
+      Repeating group ("NoUnderlyings")
+         UnderlyingSymbol (311): BLAH
+      Repeating group ("NoUnderlyings")
+         UnderlyingSymbol (311): FOO
+   Side (54): BUY (1)
+   TransactTime (60): 20120126-04:07:01
+   OrdType (40): LIMIT (2)
+   Price (44): 228.289
+   TimeInForce (59): FILLORKILL (4)
+trailer ("trailer")
+   CheckSum (10): 238
+</code></pre>
+
+The printer class will use all available metatdata for the message and fields, including field realms. 
+
+h2. d. Inserter
+
+The message classes also provide an inserter operator which is a more convenient way to print a message:
+
+<pre><code>bool tex_router_server::operator() (const TEX::NewOrderSingle *msg) const
+{
+    cout << *msg;
+.
+.
+.
+</code></pre>
+
+Will call @MessageBase::print()@ for the __header__, __body__ and __trailer__ of a complete FIX message.
