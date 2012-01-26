@@ -32,16 +32,42 @@ h2. d. Preparing the metadata
 
 There are a number data structures and types that you will need to define before you can add your fields. These declarations need to me made within both the @FIX8@ and your generated code namespaces. In our examples we will use the @FIX8::TEX@ namespace.
 
-h6. d.1 Define you new field types
+h6. d.1 Define your new field types
 
 Your new fields must derive from one of the known FIX field types and must also declare a unique FIX tag number. For example, the following three declarations:
 
 <pre><code>namespace FIX8 {
 namespace TEX {
+
     typedef Field<char, 6666> Orderbook;
     typedef Field<Boolean, 6951> BrokerInitiated;
     typedef Field<int, 7009> ExecOption;
 .
 .
 .
+</code></pre>
+
+Using typedefs makes it more convenient to refer to these fields. This is the way all compiler generated types are defined.
+
+h6. d.2 Define you @Realm@ data
+
+Realms are used to define possible ranges or domain values that a field may have. Not all fields require realms. For example a quantity or a price. Realm data also provides useful details for the FIX printer.
+
+When you define a realm you also need to provide a realm description structure. When you declare realms it makes sense to put them inside an anonymous namespace. The following defines realms for the above three new fields:
+
+<pre><code>namespace {
+
+const char Orderbook_realm[] =   // the realms must be std::less sorted
+   { 'A', 'C', 'I', 'P', 'X' };
+const char *Orderbook_descriptions[] = // descriptions must be in the same order for the relevant realm
+   { "AXCLOB", "AXCP", "CHIX", "AXPM", "CROSS" };
+const char BrokerInitiated_realm[] =
+   { 'N', 'Y' };
+const char *BrokerInitiated_descriptions[] =
+   { "NO", "YES" };
+const int ExecOption_realm[] =
+   { 0, 1, 2, 3, 4 };
+const char *ExecOption_descriptions[] =
+   { "NORMAL", "EXPEDITE", "URGENT", "REPLACEALL", "STOPALL" };
+
 </code></pre>
