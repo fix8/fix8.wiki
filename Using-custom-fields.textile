@@ -49,7 +49,45 @@ typedef Field<int, 7009> ExecOption;
 
 Tags 6666, 6951 and 7009 are all new unique tags. Using typedefs makes it more convenient to refer to these fields. This is the way all compiler generated types are defined.
 
-h6. d.2 Define your @Realm@ data
+h6. d.2 Declare your @RealmBase@ table
+
+The RealmBase table contains a row for each Realm you wish to add. A RealmBase structure looks like this:
+
+<pre><code>struct RealmBase
+{
+   enum RealmType { dt_range, dt_set };
+
+   const void *_range;
+   RealmType _dtype;
+   FieldTrait::FieldType _ftype;
+   const size_t _sz;
+   const char * const *_descriptions;
+.
+.
+.
+</code></pre>
+
+For our example the table wil look like this:
+
+<pre><code>namespace FIX8 {
+namespace TEX {
+namespace {
+
+const RealmBase extra_realmbases[] =
+{
+   { reinterpret_cast<const void *>(Orderbook_realm), static_cast<RealmBase::RealmType>(1),
+      static_cast<FieldTrait::FieldType>(7), sizeof(Orderbook_realm)/sizeof(char), Orderbook_descriptions },
+   { reinterpret_cast<const void *>(BrokerInitiated_realm), static_cast<RealmBase::RealmType>(1),
+      static_cast<FieldTrait::FieldType>(8), sizeof(BrokerInitiated_realm)/sizeof(char), BrokerInitiated_descriptions },
+   { reinterpret_cast<const void *>(ExecOption_realm), static_cast<RealmBase::RealmType>(1),
+      static_cast<FieldTrait::FieldType>(1), sizeof(ExecOption_realm)/sizeof(int), ExecOption_descriptions },
+};
+}}}
+</code></pre>
+
+You will need to examine @traits.hpp@ to obtain the appropriate @FieldTrait::FieldType@ to use for your type.
+
+h6. e.2 Define your @Realm@ data
 
 Realms are used to define possible ranges or domain values that a field may have. Not all fields require realms. For example a quantity or a price. Realm data also provides useful details for the FIX printer.
 
