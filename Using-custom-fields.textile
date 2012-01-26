@@ -81,7 +81,7 @@ It is important to observe the following with realm data:
 
 h6. d.3 Define your field instantiators
 
-Instantiators simple return a pointer to a "newed" field. These are needed by the framework when a field with the associated tag has been received by the message factor. The following defines instantiators for the above three new fields:
+Instantiators simply return a pointer to a "newed" field. These are needed by the framework when a field with the associated tag has been received by the message factory. The following defines instantiators for the above three new fields:
 
 <pre><code>namespace FIX8 {
 namespace TEX {
