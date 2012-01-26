@@ -1,1 +1,30 @@
+h2. a. Introduction
+
+For maximum performance you should predefine _all_ your FIX fields in your xml schema. However if you still want to define tags at run-time, Fix8 can accept custom fields.
+
+h2. b. Enabling custom fields
+
+To use custom fields you must first enable the functionality when you configure and build the Fix8 framework. Using configure, add the following switch before you compile.
+
+<pre><code>% ./configure --help
 .
+.
+.
+--enable-customfields   enable User defined fields (default=no)
+.
+.
+.
+% ./configure --enable-customfields
+</code></pre>
+
+h2. c. Selectively enabling custom fields in your code
+
+As well as the above configure switch, you can selectively compile for custom field behaviour in your code with the @PERMIT_CUSTOM_FIELDS@ hash define:
+
+<pre><code>#if defined PERMIT_CUSTOM_FIELDS
+.
+.
+.
+#endif
+</code></pre>
+
