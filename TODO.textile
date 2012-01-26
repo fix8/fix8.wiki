@@ -1,0 +1,6 @@
+This list will grow...
+
+# Fix f8c to permit nested groups and components within groups and components; required to correctly handle FIX5.X. Currently 5.X does not compile correctly;
+# Complete FIX session semantics - retransmission needs testing, bug fixing; some issues with sequence number processing;
+# Modify connection layer to support other transports  - e.g. UDP;
+# Performance testing and profiling;
