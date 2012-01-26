@@ -60,4 +60,3 @@ The message classes also provide an inserter operator which is a more convenient
 .
 </code></pre>
 
-Will call @MessageBase::print()@ for the __header__, __body__ and __trailer__ of a complete FIX message.
