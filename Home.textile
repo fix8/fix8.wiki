@@ -7,15 +7,11 @@ Since all the FIX message and field metatdata is statically compiled (with the e
 Fix8 currently supports @FIX 4.0@ to @FIX 4.4@. @FIX 5.X@ support work is underway.
 
 ***
-bq. Please note this is still in __beta__.
+bq. Please note Fix8 is still in __beta__.
 
 ***
 
-See the following wiki sections for more information.
-
-Also available is "the complete API documentation":http://www.fix8.org/html.
-
-***
+h3. Also available is "the complete API documentation":http://www.fix8.org/html.
 
 h2. A. Getting started
 
