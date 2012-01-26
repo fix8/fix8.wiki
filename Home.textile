@@ -31,3 +31,7 @@ h2. C. Advanced features
 # "Using custom fields":https://github.com/dakka/fix8/wiki/Using-custom-fields
 # "Message recycling":https://github.com/dakka/fix8/wiki/Message-recycling
 
+h2. D. Miscellaneous
+
+# "TODO":https://github.com/dakka/fix8/wiki/TODO
+
