@@ -85,7 +85,7 @@ const RealmBase extra_realmbases[] =
 }}}
 </code></pre>
 
-You will need to examine @traits.hpp@ to obtain the appropriate @FieldTrait::FieldType@ to use for your type.
+You will need to examine @traits.hpp@ to obtain the appropriate @FieldTrait::FieldType@ to use for your type. You can see that this table uses the realm structures defined earlier.
 
 h6. d.3 Define your @Realm@ data
 
