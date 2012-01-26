@@ -1,6 +1,6 @@
 h2. a. Introduction
 
-For maximum performance you should predefine _all_ your FIX fields in your xml schema. However if you still want to define tags at run-time, Fix8 can accept custom fields.
+For maximum performance you should predefine _all_ your FIX fields in your xml schema. However if you still want to define tags at run-time, Fix8 can accept custom fields. The process is rather involved but if you are persistent you'll find it easy enough. Make sure you refer to the worked example in @myfix.cpp@.
 
 h2. b. Enabling custom fields
 
@@ -27,4 +27,8 @@ As well as the above configure switch, you can selectively compile for custom fi
 .
 #endif
 </code></pre>
+
+h2. d. Preparing the metadata
+
+There are a number data structures and types that you will need to define before you can add your fields.
 
