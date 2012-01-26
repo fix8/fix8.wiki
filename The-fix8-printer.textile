@@ -1,0 +1,11 @@
+h2. a. Introduction
+
+The Fix8 @Message@ classes provide built-in printer methods which verbosely format FIX messages for display or logging.
+
+h2. a. The logger classes
+
+The fix8 logger classes all derive from @FIX8::Logger@. By default, this class logs everything to @cout@. This is probably not very useful however it is a complete asynchronous thread delegated logging metaphor.
+
+h3. a.1 Logflags
+
+All the logger classes take at least one parameter - @Logger::LogFlags@. This enumerated bitset (@ebitset@) provides a way to select logging options and behaviour. These are described as follows:
