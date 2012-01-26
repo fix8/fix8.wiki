@@ -24,7 +24,7 @@ h2. B. Your fix8 application
 # "Constructing a new message":https://github.com/dakka/fix8/wiki/Constructing-a-new-message
 # "Receiving a message":https://github.com/dakka/fix8/wiki/Receiving-a-message
 # "Using the loggers":https://github.com/dakka/fix8/wiki/Using-the-loggers
-# "The Fix8 printer":https://github.com/dakka/fix8/wiki/The-Fix8-printer
+# "The fix8 printer":https://github.com/dakka/fix8/wiki/The-Fix8-printer
 
 h2. C. Advanced features
 
