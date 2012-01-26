@@ -67,7 +67,7 @@ The RealmBase table contains a row for each Realm you wish to add. A RealmBase s
 .
 </code></pre>
 
-For our example the table wil look like this:
+For our example the table will look like this:
 
 <pre><code>namespace FIX8 {
 namespace TEX {
@@ -87,7 +87,7 @@ const RealmBase extra_realmbases[] =
 
 You will need to examine @traits.hpp@ to obtain the appropriate @FieldTrait::FieldType@ to use for your type.
 
-h6. e.2 Define your @Realm@ data
+h6. d.3 Define your @Realm@ data
 
 Realms are used to define possible ranges or domain values that a field may have. Not all fields require realms. For example a quantity or a price. Realm data also provides useful details for the FIX printer.
 
@@ -117,7 +117,7 @@ It is important to observe the following with realm data:
 # Realm data sets must be sorted alphanumerically
 # Realm descriptions must be in the same order as the realm data set
 
-h6. d.3 Define your field instantiators
+h6. d.4 Define your field instantiators
 
 Instantiators simply return a pointer to a "newed" field. These are needed by the framework when a field with the associated tag has been received by the message factory. The following defines instantiators for the above three new fields:
 
