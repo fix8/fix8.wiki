@@ -34,28 +34,30 @@ There are a number data structures and types that you will need to define before
 
 h6. d.1 Define your new field types
 
-Your new fields must derive from one of the known FIX field types and must also declare a unique FIX tag number. For example, the following three declarations:
+Your new fields must use one of the known FIX field types and must also declare a unique FIX tag number. For example, the following three declarations:
 
 <pre><code>namespace FIX8 {
 namespace TEX {
 
-    typedef Field<char, 6666> Orderbook;
-    typedef Field<Boolean, 6951> BrokerInitiated;
-    typedef Field<int, 7009> ExecOption;
+typedef Field<char, 6666> Orderbook;
+typedef Field<Boolean, 6951> BrokerInitiated;
+typedef Field<int, 7009> ExecOption;
 .
 .
 .
 </code></pre>
 
-Using typedefs makes it more convenient to refer to these fields. This is the way all compiler generated types are defined.
+Tags 6666, 6951 and 7009 are all new unique tags. Using typedefs makes it more convenient to refer to these fields. This is the way all compiler generated types are defined.
 
-h6. d.2 Define you @Realm@ data
+h6. d.2 Define your @Realm@ data
 
 Realms are used to define possible ranges or domain values that a field may have. Not all fields require realms. For example a quantity or a price. Realm data also provides useful details for the FIX printer.
 
 When you define a realm you also need to provide a realm description structure. When you declare realms it makes sense to put them inside an anonymous namespace. The following defines realms for the above three new fields:
 
-<pre><code>namespace {
+<pre><code>namespace FIX8 {
+namespace TEX {
+namespace {
 
 const char Orderbook_realm[] =   // the realms must be std::less sorted
    { 'A', 'C', 'I', 'P', 'X' };
@@ -69,5 +71,24 @@ const int ExecOption_realm[] =
    { 0, 1, 2, 3, 4 };
 const char *ExecOption_descriptions[] =
    { "NORMAL", "EXPEDITE", "URGENT", "REPLACEALL", "STOPALL" };
-
+}}}
 </code></pre>
+
+It is important to observe the following with realm data:
+# There are two arrays required - realm data and realm descriptions
+# Realm data sets must be sorted alphanumerically
+# Realm descriptions must be in the same order as the realm data set
+
+h6. d.3 Define your field instantiators
+
+Instantiators simple return a pointer to a "newed" field. These are needed by the framework when a field with the associated tag has been received by the message factor. The following defines instantiators for the above three new fields:
+
+<pre><code>namespace FIX8 {
+namespace TEX {
+namespace {
+
+BaseField *Create_Orderbook(const f8String& from, const RealmBase *db) { return new Orderbook(from, db); }
+BaseField *Create_BrokerInitiated(const f8String& from, const RealmBase *db) { return new BrokerInitiated(from, db); }
+BaseField *Create_ExecOption(const f8String& from, const RealmBase *db) { return new ExecOption(from, db); }
+
+}}}
