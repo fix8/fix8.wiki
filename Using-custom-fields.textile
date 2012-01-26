@@ -30,5 +30,18 @@ As well as the above configure switch, you can selectively compile for custom fi
 
 h2. d. Preparing the metadata
 
-There are a number data structures and types that you will need to define before you can add your fields.
+There are a number data structures and types that you will need to define before you can add your fields. These declarations need to me made within both the @FIX8@ and your generated code namespaces. In our examples we will use the @FIX8::TEX@ namespace.
 
+h6. d.1 Define you new field types
+
+Your new fields must derive from one of the known FIX field types and must also declare a unique FIX tag number. For example, the following three declarations:
+
+<pre><code>namespace FIX8 {
+namespace TEX {
+    typedef Field<char, 6666> Orderbook;
+    typedef Field<Boolean, 6951> BrokerInitiated;
+    typedef Field<int, 7009> ExecOption;
+.
+.
+.
+</code></pre>
