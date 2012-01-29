@@ -1,4 +1,4 @@
-!http://www.fix8.org/images/fix8_Logo_RGB.png(Fix8)!
+h1. !http://www.fix8.org/images/fix8_Logo_RGB.png(Fix8)!
 
 A fresh approach to FIX. Statically compile your FIX xml schema and quickly build your FIX application on top. With low latency performance in mind, this framework is designed to streamline the development of custom FIX interfaces. Using one of the standard FIX schemas you can have a FIX client or server up and running very quickly. If you need to add customised messages or fields, simply update the schema and recompile.
 
