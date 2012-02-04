@@ -34,7 +34,7 @@ The steps to setup a server are very similar to the client. The following code e
 <pre><code>01      ServerSession<myfix_session_server>::Server_ptr
 02         ms(new ServerSession<myfix_session_server>(TEX::ctx, "myfix_server.xml", "TEX1"));
 03
-04      for (unsigned scnt(0); !term_received; )
+04      while (!term_received)
 05      {
 06         if (!ms->poll())
 07            continue;
