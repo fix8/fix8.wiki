@@ -21,11 +21,11 @@ The following code establishes a client session with a remote server.
 
 h3. Line 01
 
-Create and setup @Logger::LogFlags@ objects. For our session log, we have specified that we want to log a timestamp, the sequence number and the thread id of the source message; for our FIX protocol log we have specified that we want to append the existing log if present. Since the protocol log is just a raw record of the FIX session. 
+The @ClientSession@ template takes your derived session class as a parameter. It defines a @scoped_ptr@ @typedef@ which you can use to instantiate a client session. The wrapper does all the heavy lifting - all you need to do is provide a reference to the generated metadata, the xml config file and the name of the session you wish to use. If the session cannot be created, an exception will be thrown. 
 
 h3. Line 02
 
-Create the configuration object and load config file. Instruct the object to process the file.
+Once the session has been created, call @start@ to make the connection, login and start heartbeating.
 
 h2. b. Setting up a listening server
 
