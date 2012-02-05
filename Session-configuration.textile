@@ -14,6 +14,10 @@ A simple xml configuration file is used to supply the necessary settings for one
             target_comp_id="TEX_DLD"
             logname="./run/myfix_client.log"
             protocol_logname="./run/myfix_client_protocol.log"
+            logfile_rotation="5"
+            login_retry_interval="4000"
+            login_retries="100"
+
             persist="bdb0" />
 
    <persist name="bdb0"
@@ -79,7 +83,20 @@ The @persist@ attribute is used to select the a pre-configured persist strategy 
 
 h6. 12. heartbeat_interval
 
-The @heartbeat_interval@ only applies to a server configuration and indicates the heartbeat interval in seconds the server session should use.
+The @heartbeat_interval@ only applies to a server configuration and indicates the heartbeat interval in seconds the server 
+session should use.
+
+h6. 13. logfile_rotation
+
+The @logfile_rotation@ setting specifies the maximum number of old logfiles to keep. For example a value of 5 will keep the last 5 log files.
+
+h6. 14. login_retry_interval
+
+This setting only applies to clients and specifies the amount time in ms to wait before retrying a connection after a failure.
+
+h6. 15. login_retries
+
+The maximum number of attempts to connect and login before giving up.
 
 h3. The persist element
 
