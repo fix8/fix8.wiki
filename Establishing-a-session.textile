@@ -27,7 +27,24 @@ h3. Line 02
 
 Once the session has been created, call @start@ to make the connection, login and start heartbeating.
 
-h2. b. Setting up a listening server
+h2. a. Setting up a reliable client session
+
+The following code establishes a reliable client session with a remote server. A reliable session will always attempt to reconnect if a connection is dropped or retry if connection fails.
+
+<pre><code>01      ReliableClientSession<myfix_session_client>::Client_ptr 
+            mc(new ReliableClientSession<myfix_session_client>(TEX::ctx, "myfix_client.xml", "DLD1"));
+02      mc->start(true);
+</code></pre>
+
+h3. Line 01
+
+The @ReliableClientSession@ template takes your derived session class as a parameter. It defines a @scoped_ptr@ @typedef@ which you can use to instantiate a client session. The wrapper does all the heavy lifting - all you need to do is provide a reference to the generated metadata, the xml config file and the name of the session you wish to use. If the session cannot be created, an exception will be thrown. 
+
+h3. Line 02
+
+Once the session has been created, call @start@ to make the connection, login and start heartbeating.
+
+h2. c. Setting up a listening server
 
 The steps to setup a server are very similar to the client. The following code establishes a server:
 
