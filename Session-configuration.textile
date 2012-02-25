@@ -12,12 +12,11 @@ A simple xml configuration file is used to supply the necessary settings for one
             port="11001"
             sender_comp_id="DLD_TEX"
             target_comp_id="TEX_DLD"
-            logname="./run/myfix_client.log"
-            protocol_logname="./run/myfix_client_protocol.log"
-            logfile_rotation="5"
-            login_retry_interval="4000"
+            session_log="session_log"
+            protocol_log="protocol_log"
+            login_retry_interval="15000"
+            reset_sequence_numbers="false"
             login_retries="100"
-
             persist="bdb0" />
 
    <persist name="bdb0"
@@ -26,6 +25,18 @@ A simple xml configuration file is used to supply the necessary settings for one
 
    <persist name="mem0"
             type="mem" />
+
+   <log     name="session_log"
+            type="session"
+            filename="|/bin/cat"
+            rotation="5"
+            flags="timestamp|sequence|compress|thread"/>
+
+   <log     name="protocol_log"
+            type="protocol"
+            filename="./run/myfix_client_protocol.log"
+            rotation="5"
+            flags="sequence|append|direction"/>
 </fix8>
 </code></pre>
 
@@ -69,13 +80,13 @@ h6. 8. target_comp_id
 
 The @terget_comp_id@ is required to identify a receiving firm.
 
-h6. 9. logname
+h6. 9. session_log
 
-The @logname@ is used to provide the full path of the client logfile.
+The @session_log@ is used to select a pre-configured session log for this session (see below).
 
-h6. 10. protocol_logname
+h6. 10. protocol_log
 
-The @protocol_logname@ is used to provide the full path of the client protocol logfile (a log record of the raw inbound/outbound FIX messages.
+The @protocol_log@ is select a pre-configured protocol log for this session (see below). The protocol log is a record of the raw inbound/outbound FIX messages.
 
 h6. 11. persist
 
@@ -86,9 +97,9 @@ h6. 12. heartbeat_interval
 The @heartbeat_interval@ only applies to a server configuration and indicates the heartbeat interval in seconds the server 
 session should use.
 
-h6. 13. logfile_rotation
+h6. 13. reset_sequence_numbers
 
-The @logfile_rotation@ setting specifies the maximum number of old logfiles to keep. For example a value of 5 will keep the last 5 log files.
+The @reset_sequence_numbers@ setting tells the remote end to reset the next send/receive sequence numbers on logon. THis is only supported for FIX 4.1 and later.
 
 h6. 14. login_retry_interval
 
@@ -117,3 +128,28 @@ The @dir@ attribute is used for @dbd@ type persistence and indicates the target 
 h6. 4. db
 
 The @db@ attribute is used for @dbd@ type persistence and indicates the target filename for the database.
+h6. 13. logfile_rotation
+
+h3. The log element
+
+You can specify one or more @log@ elements. Sessions then make a reference to a @log@ element in the @session_log@ and @protocol_log@ attributes.
+
+h6. 1. name
+
+The @name@ is used to uniquely identify a log instance. You can have multiple log instances of the same or different types. The @session_log@ and @protocol_log@ attributes in a session refers to this @name@.
+
+h6. 2. type
+
+The @type@ attribute is used to define the log type. Currently supported types are @session@ and @protocol@.
+
+h6. 3. filename
+
+The @filename@ setting specifies the output file for a log target. This is the full path of the logfile or if a pipe, the full path of the command to execute (preceded by a ! or a |).
+
+h6. 3. rotation
+
+The @rotation@ setting specifies the maximum number of old logfiles to keep. For example a value of 5 will keep the last 5 log files.
+
+h6. 3. flags
+
+The @flags@ correspond to the logger flags described in logger section. These values should be separated by the '|' character.
