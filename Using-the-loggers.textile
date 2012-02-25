@@ -16,6 +16,7 @@ All the logger classes take at least one parameter - @Logger::LogFlags@. This en
 |@sequence@|Prefix message with a 7 digit log sequence number| __any__|
 |@compress@|Gzip compress the logfile; will apend @.gz@ to the filename| @FileLogger@ |
 |@thread@|Prefix message with a thread identifier (@A-Z@) | __any__|
+|@direction@|Prefix message with a "in" or "out" depending on the direction of the message. (@A-Z@) | __any__|
 
 You can set bits on an @ebitset@ object using the inserter operator. The following example turns on soe of the above settings:
 
