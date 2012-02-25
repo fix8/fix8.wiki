@@ -152,4 +152,4 @@ The @rotation@ setting specifies the maximum number of old logfiles to keep. For
 
 h6. 3. flags
 
-The @flags@ correspond to the logger flags described in logger section. These values should be separated by the '|' character.
+The @flags@ correspond to the logger flags described in "Using the loggers":https://github.com/dakka/fix8/wiki/Using-the-loggers. These values should be separated by the '|' character.
