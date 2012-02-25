@@ -27,7 +27,7 @@ h3. Line 02
 
 Once the session has been created, call @start@ to make the connection, login and start heartbeating.
 
-h2. a. Setting up a reliable client session
+h2. b. Setting up a reliable client session
 
 The following code establishes a reliable client session with a remote server. A reliable session will always attempt to reconnect if a connection is dropped or retry if connection fails.
 
