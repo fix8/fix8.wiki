@@ -1,6 +1,6 @@
 h2. a. Introduction
 
-Fix8 provides a number of useful, high performance logging classes. All are designed to minimise cpu load on the critical execution path, operating asynchronously with lock-free queues.
+Fix8 provides a number of useful, high performance logging classes. All are designed to minimise load on the critical execution path, operating asynchronously in a separate thread using lock-free queues.
 
 h2. b. The logger classes
 
