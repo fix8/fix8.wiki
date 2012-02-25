@@ -31,7 +31,7 @@ h2. b. Setting up a reliable client session
 
 The following code establishes a reliable client session with a remote server. A reliable session will always attempt to reconnect if a connection is dropped or retry if connection fails.
 
-<pre><code>01      ReliableClientSession<myfix_session_client>::Client_ptr 
+<pre><code>01      ReliableClientSession<myfix_session_client>::ReliableClient_ptr 
             mc(new ReliableClientSession<myfix_session_client>(TEX::ctx, "myfix_client.xml", "DLD1"));
 02      mc->start(true);
 </code></pre>
