@@ -41,12 +41,12 @@ This class provides identical behaviour to @Logger@ except that you specify file
 
 To open a pipe instead of a file, you have two prefix options. The first @!@ selects @popen@:
 
-<pre><code>FileLogger log("!/usr/bin/less", Logger::LogFlags() << Logger::timestamp << Logger::sequence << Logger::thread);
+<pre><code>PipeLogger log("!/usr/bin/less", Logger::LogFlags() << Logger::timestamp << Logger::sequence << Logger::thread);
 </code></pre>
 
 The second @|@ selects @cfpopen@ ^1^ which is a @popen@ replacement for POSIX 2 avoiding a shell piggyback. This is the preferred pipe method:
 
-<pre><code>FileLogger log("|/usr/bin/less", Logger::LogFlags() << Logger::timestamp << Logger::sequence << Logger::thread);
+<pre><code>PipeLogger log("|/usr/bin/less", Logger::LogFlags() << Logger::timestamp << Logger::sequence << Logger::thread);
 </code></pre>
 
 h3. b.4 The @BCLogger@ class
@@ -54,6 +54,10 @@ h3. b.4 The @BCLogger@ class
 This class sends its output to a udp socket or broadcast address. For example, you could send the output to @syslog@ by specifying the following:
 
 <pre><code>logname="127.0.0.1:514"</code></pre>
+
+You can specifiy any valid udp address including a broadcast address
+
+<pre><code>logname="255.255.255.255:51000"</code></pre>
 
 h3. b.5 The @SingleLogger@ class
 
