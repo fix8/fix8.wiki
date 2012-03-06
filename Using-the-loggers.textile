@@ -51,13 +51,18 @@ The second @|@ selects @cfpopen@ ^1^ which is a @popen@ replacement for POSIX 2 
 
 h3. b.4 The @BCLogger@ class
 
-This class sends its output to a udp socket or broadcast address. For example, you could send the output to @syslog@ by specifying the following:
+This class sends its output to a udp socket or broadcast address. For example, you could send the output to @syslog@ by specifying the following in your xml config:
 
 <pre><code>logname="127.0.0.1:514"</code></pre>
 
 You can specifiy any valid udp address including a broadcast address
 
 <pre><code>logname="255.255.255.255:51000"</code></pre>
+
+To create the BCLogger directly...
+
+<pre><code>BCLogger log("192.168.0.1", 51000, Logger::LogFlags() << Logger::timestamp << Logger::sequence << Logger::thread);
+</code></pre>
 
 h3. b.5 The @SingleLogger@ class
 
