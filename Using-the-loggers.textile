@@ -24,11 +24,7 @@ You can set bits on an @ebitset@ object using the inserter operator. The followi
 logflags << Logger::timestamp << Logger::sequence << Logger::thread;
 </code></pre>
 
-h3. b.2 The @GenericLogger@ class
-
-This class provides identical behaviour to @Logger@ except that you can specify the @std::ostream@ target. If you want to log to a customised @ostream@ target, use this class.
-
-h3. b.3 The @FileLogger@ class
+h3. b.2 The @FileLogger@ class
 
 This is the most useful of the loggers and logs messages to a file target or a @*NIX@ pipe. It also provides built-in logfile rotation.
 
@@ -39,7 +35,9 @@ h6. Rotation
 
 Log rotation follows the @*NIX@ convention, appending an index to the current logfile, shifting down any logfiles with the same filename. The last file (the rotation count) if present is deleted. The default rotation count is 5. To perform a rotation, call @Logger::rotate()@. 
 
-h6. Using pipes
+h3. b.3 The @PipeLogger@ class
+
+This class provides identical behaviour to @Logger@ except that you specify filename with a linux command. The command opens a pipe into which log output is sent. 
 
 To open a pipe instead of a file, you have two prefix options. The first @!@ selects @popen@:
 
@@ -51,7 +49,13 @@ The second @|@ selects @cfpopen@ ^1^ which is a @popen@ replacement for POSIX 2 
 <pre><code>FileLogger log("|/usr/bin/less", Logger::LogFlags() << Logger::timestamp << Logger::sequence << Logger::thread);
 </code></pre>
 
-h3. b.4 The @SingleLogger@ class
+h3. b.4 The @BCLogger@ class
+
+This class sends its output to a udp socket or broadcast address. For example, you could send the output to @syslog@ by specifying the following:
+
+<pre><code>logname="127.0.0.1:514"</code></pre>
+
+h3. b.5 The @SingleLogger@ class
 
 This class provides a singleton logger. It should be declared at global scope and will guarantee that only one instance of the logger will exist. It is thread safe and provides all the functionality of @FileLogger@.
 
