@@ -162,7 +162,7 @@ After adding each customfield, the context object method @set_ube@ must be calle
 
 h6. d.6 Define your @post_msg_ctor@ method
 
-Finally, you need to define a the @post_msg_ctor@ method by overriding the virtual method in @Session@. This method is called by the framework when is is constructing a message that contains custom fields. The ctor needs to add the message traits to the message being constructed. In our example:
+Finally, you need to define a @post_msg_ctor@ method by overriding the virtual method in @Session@. This method is called by the framework when it is constructing a message that contains custom fields. The ctor needs to add the message traits to the message being constructed. To understand what each of the values mean in a @FieldTrait@ object you will need to examine the @FieldTraits@ source. In our example:
 
 <pre><code><pre><code>namespace FIX8 {
 namespace TEX {
