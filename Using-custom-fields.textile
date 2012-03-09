@@ -155,11 +155,46 @@ public:
 
    virtual ~myfix_custom() {}
 };
-</code></pre>
 }}
+</code></pre>
 
 After adding each customfield, the context object method @set_ube@ must be called with @this@.
 
 h6. d.6 Define your @post_msg_ctor@ method
 
-The your custom field class should derive from @CustomFields@. The ctor of this class needs to add each custom field with an @add@ method, so in our example:
+Finally, you need to define a the @post_msg_ctor@ method by overriding the virtual method in @Session@. This method is called by the framework when is is constructing a message that contains custom fields. The ctor needs to add the message traits to the message being constructed. In our example:
+
+<pre><code><pre><code>namespace FIX8 {
+namespace TEX {
+
+bool common_post_msg_ctor(Message *msg)
+{
+   if (msg->get_msgtype() == TEX::ExecutionReport::get_msgtype()())
+   {
+      const FieldTrait::TraitBase trt[] =
+      {
+         { 6666, 7, 1000, 0x004 }, { 6951,  8, 5, 0x004 }, { 7009,  1, 6, 0x004 },
+      };
+      msg->add_trait(trt, trt + sizeof(trt)/sizeof(FieldTrait::TraitBase));
+   }
+
+   return true;
+}
+
+}
+
+bool myfix_session_client::post_msg_ctor(Message *msg)
+{
+   return TEX::common_post_msg_ctor(msg);
+}
+
+bool myfix_session_server::post_msg_ctor(Message *msg)
+{
+   return TEX::common_post_msg_ctor(msg);
+}
+
+}
+</code></pre>
+
+
+
