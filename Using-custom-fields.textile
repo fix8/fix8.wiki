@@ -195,3 +195,12 @@ bool myfix_session_server::post_msg_ctor(Message *msg)
 
 }
 </code></pre>
+
+h2. e. Instantiating your customfield object
+
+In your application, you need to instantiate the your @customfield@ object prior to establishing your session. Since the ctor of this class adds the custom fields to the metadata context, nothing further needs to be done.
+
+<pre><code>#if defined PERMIT_CUSTOM_FIELDS
+   TEX::myfix_custom custfields(true); // will cleanup; modifies ctx
+#endif
+</code></pre>
