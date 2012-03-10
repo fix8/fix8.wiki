@@ -211,6 +211,6 @@ When you construct a new message that contains any custom fields, you need to ca
 
 <pre><code>er = new TEX::ExecutionReport;
 #if defined PERMIT_CUSTOM_FIELDS
-      _session.post_msg_ctor(er);
+_session.post_msg_ctor(er);
 #endif
 </code></pre>
