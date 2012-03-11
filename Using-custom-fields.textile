@@ -134,7 +134,7 @@ BaseField *Create_ExecOption(const f8String& from, const RealmBase *db) { return
 
 h6. d.5 Derive your custom field class
 
-The your custom field class should derive from @CustomFields@. The ctor of this class needs to add each custom field with an @add@ method, so in our example:
+The your custom field class should derive from @CustomFields@. The ctor of this class needs to add each custom field with an @add@ method. You also need to define a @post_msg_ctor@ method by overriding the virtual method in @CustomFields@. This method is called by the framework when it is constructing a message that contains custom fields. The ctor needs to add the message traits to the message being constructed. To understand what each of the values mean in a @FieldTrait@ object you will need to examine the @FieldTraits@ source. In our example:, so in our example:
 
 <pre><code>namespace FIX8 {
 namespace TEX {
@@ -150,67 +150,37 @@ public:
          &extra_realmbases[1], "BrokerInitiated", "Indicate if order was broker initiated"));
       add(7009, BaseEntry_ctor(new BaseEntry, &Create_ExecOption,
          &extra_realmbases[2], "ExecOption", "Broker specific option"));
-      ctx.set_ube(this);
    }
 
    virtual ~myfix_custom() {}
+
+   virtual bool post_msg_ctor(Message *msg)
+   {
+      if (msg->get_msgtype() == TEX::ExecutionReport::get_msgtype()())
+      {
+         const FieldTrait::TraitBase trt[] =
+         {
+            { 6666, 7, 1000, 0x004 }, { 6951,  8, 5, 0x004 }, { 7009,  1, 6, 0x004 },
+         };
+         msg->add_trait(trt, trt + sizeof(trt)/sizeof(FieldTrait::TraitBase));
+      }
+
+      return true;
+   }
 };
 }}
 </code></pre>
 
-After adding each customfield, the context object method @set_ube@ must be called with @this@.
+h2. d. Instantiating your customfield object
 
-h6. d.6 Define your @post_msg_ctor@ method
-
-Finally, you need to define a @post_msg_ctor@ method by overriding the virtual method in @Session@. This method is called by the framework when it is constructing a message that contains custom fields. The ctor needs to add the message traits to the message being constructed. To understand what each of the values mean in a @FieldTrait@ object you will need to examine the @FieldTraits@ source. In our example:
-
-<pre><code>namespace FIX8 {
-namespace TEX {
-
-bool common_post_msg_ctor(Message *msg)
-{
-   if (msg->get_msgtype() == TEX::ExecutionReport::get_msgtype()())
-   {
-      const FieldTrait::TraitBase trt[] =
-      {
-         { 6666, 7, 1000, 0x004 }, { 6951,  8, 5, 0x004 }, { 7009,  1, 6, 0x004 },
-      };
-      msg->add_trait(trt, trt + sizeof(trt)/sizeof(FieldTrait::TraitBase));
-   }
-
-   return true;
-}
-
-}
-
-bool myfix_session_client::post_msg_ctor(Message *msg)
-{
-   return TEX::common_post_msg_ctor(msg);
-}
-
-bool myfix_session_server::post_msg_ctor(Message *msg)
-{
-   return TEX::common_post_msg_ctor(msg);
-}
-
-}
-</code></pre>
-
-h2. e. Instantiating your customfield object
-
-In your application, you need to instantiate the your @customfield@ object prior to establishing your session. The ctor of this class adds the custom fields to the metadata context.
+In your application, you need to instantiate the your @customfield@ object prior to establishing your session. The ctor of this class adds the custom fields to the metadata context. After declaring an instance of your custom field class you need to pass a pointer to this object to the context object using the @set_ube@ method:
 
 <pre><code>#if defined PERMIT_CUSTOM_FIELDS
    TEX::myfix_custom custfields(true); // will cleanup; modifies ctx
+   TEX::ctx.set_ube(&custfields);
 #endif
 </code></pre>
 
-h2. f. Calling @post_msg_ctor@ when you construct your message
+h2. e. Message construction and @post_msg_ctor@
 
-When you construct a new message that contains any custom fields, you need to call @post_msg_ctor@ with a pointer to your message. This will then add the custom field traits needed by the framework. For example...
-
-<pre><code>er = new TEX::ExecutionReport;
-#if defined PERMIT_CUSTOM_FIELDS
-_session.post_msg_ctor(er);
-#endif
-</code></pre>
+When you construct a new message that contains any custom fields, the framework will automatically call your @post_msg_ctor@ with a pointer to your message. This will then add the custom field traits needed by the framework. For example.
