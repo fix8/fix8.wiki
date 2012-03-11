@@ -173,7 +173,7 @@ public:
 
 h2. d. Instantiating your customfield object
 
-In your application, you need to instantiate the your @customfield@ object prior to establishing your session. The ctor of this class adds the custom fields to the metadata context. After declaring an instance of your custom field class you need to pass a pointer to this object to the context object using the @set_ube@ method:
+In your application, you need to instantiate your @customfield@ object prior to establishing your session. The ctor of this class adds the custom fields to the metadata context. After declaring an instance of your custom field class you need to pass a pointer to this object to the context object using the @set_ube@ method:
 
 <pre><code>#if defined PERMIT_CUSTOM_FIELDS
    TEX::myfix_custom custfields(true); // will cleanup; modifies ctx
