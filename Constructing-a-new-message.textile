@@ -46,7 +46,7 @@ The name for all repeating group classes is the name of the field immediately pr
 
 Each class that contains repeating groups will have a member named @find_group@. This templated method takes the repeating group class name as a template parameter and returns a pointer to @GroupBase@. This pointer is then used for all subsequent actions.
 
-Once you have the @GroupBase@, you can then create a new repeating sub-message, add your fields to this and then add the sub-message to the @GroupBase@.
+Once you have the @GroupBase@, you can then create a new repeating sub-message with @create_group@, add your fields to this and then add the newly created sub-message to the @GroupBase@.
 
 h2. e. Send the message
 
