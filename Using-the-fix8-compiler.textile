@@ -78,7 +78,7 @@ XML_SCHEMA = $(top_srcdir)/schema/FIX50SP2.xml
 CLEANFILES = $(libtexgw_la_SOURCES)
 
 $(libmyfix_la_SOURCES): $(XML_SCHEMA)
-   $(top_srcdir)/compiler/f8c -n TEX $(XML_SCHEMA)
+   $(top_srcdir)/compiler/f8c -n TEX -x FIXT11.xml $(XML_SCHEMA)
 
 .NOTPARALLEL: $(XML_SCHEMA)
 POCO_LIBS = -lPocoFoundation -lPocoNet -lPocoUtil
