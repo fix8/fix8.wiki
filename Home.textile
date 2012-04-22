@@ -14,7 +14,7 @@ h3. Also available: "the complete API documentation":http://www.fix8.org/html.
 
 h2. A. Getting started
 
-# "Prerequistites":https://github.com/dakka/fix8/wiki/Prerequisites
+# "Prerequisites":https://github.com/dakka/fix8/wiki/Prerequisites
 # "Installation":https://github.com/dakka/fix8/wiki/Installation
 # "Using the fix8 compiler":https://github.com/dakka/fix8/wiki/Using-the-fix8-compiler
 # "Using the generated code":https://github.com/dakka/fix8/wiki/Using-the-generated-code
