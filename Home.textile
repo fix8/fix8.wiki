@@ -10,7 +10,7 @@ Fix8 currently supports @FIX 4.0@ to @FIX 4.4@ and @FIX 5.X@ and @FIXT1.X@.
 
 h3. Please note Fix8 is in _beta_.
 
-h3. Also available: "the complete API documentation":http://www.fix8.org/html.
+h3. Also available: "the complete API documentation":http://dakka.github.com/fix8/fix8/html
 
 h2. A. Getting started
 
