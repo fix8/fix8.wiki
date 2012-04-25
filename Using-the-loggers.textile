@@ -26,7 +26,7 @@ logflags << Logger::timestamp << Logger::sequence << Logger::thread;
 
 h3. b.2 The @FileLogger@ class
 
-This is the most useful of the loggers and logs messages to a file target or a @*NIX@ pipe. It also provides built-in logfile rotation.
+This is the most useful of the loggers and logs messages to a file. It also provides built-in logfile rotation.
 
 <pre><code>FileLogger(const std::string& pathname, const LogFlags flags, const unsigned rotnum=rotation_default);
 </code></pre>
@@ -37,7 +37,7 @@ Log rotation follows the @*NIX@ convention, appending an index to the current lo
 
 h3. b.3 The @PipeLogger@ class
 
-This class provides identical behaviour to @Logger@ except that you specify filename with a linux command. The command opens a pipe into which log output is sent. 
+This class provides identical behaviour to @Logger@ except that you specify filename with a linux command and the output is directed to a @*NIX@ pipe. The command opens a pipe into which log output is sent. 
 
 To open a pipe instead of a file, you have two prefix options. The first @!@ selects @popen@:
 
