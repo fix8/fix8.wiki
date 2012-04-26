@@ -197,3 +197,5 @@ When an inbound connection has been made, initialise the server connection objec
 h3. Lines 23-24
 
 Start the session. A FIX session will be started (including logon, sequence number semantics and heartbeating). The @stop()@ method should be called before exiting to ensure proper session shutdown.
+
+h4. Next: "Session configuration":https://github.com/dakka/fix8/wiki/Session-configuration
