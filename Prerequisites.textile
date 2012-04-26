@@ -39,3 +39,5 @@ h6. For Ubuntu/deb install BDB with
 h6. For RHEL/centos install BDB with 
  
 <pre><code>yum install libdb-cxx-devel.i686</code></pre>
+
+h4. Next: "Installation":https://github.com/dakka/fix8/wiki/Installation
