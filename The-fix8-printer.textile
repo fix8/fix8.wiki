@@ -60,3 +60,4 @@ The message classes also provide an inserter operator which is a more convenient
 .
 </code></pre>
 
+h4. Next: "Using custom fields":https://github.com/dakka/fix8/wiki/Using-custom-fields
