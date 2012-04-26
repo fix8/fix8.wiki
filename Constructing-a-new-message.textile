@@ -54,3 +54,5 @@ Once you have finished constructing your message you can transfer it to the fram
  
 <pre><code>_session.send(nos);
 </code></pre>
+
+h4. Next: "Receiving a message":https://github.com/dakka/fix8/wiki/Receiving-a-message
