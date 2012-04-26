@@ -20,3 +20,5 @@ h2. c. Make it
 <pre><code>make
 make install
 </code></pre>
+
+h4. Next: "Using the fix8 compiler":https://github.com/dakka/fix8/wiki/Using-the-fix8-compiler
