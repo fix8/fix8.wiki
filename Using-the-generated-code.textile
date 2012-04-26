@@ -87,3 +87,4 @@ You should override the method @handle_application@. This method will receive a 
 }
 </code></pre>
 
+h4. Next: "Establishing a session":https://github.com/dakka/fix8/wiki/Establishing-a-session
