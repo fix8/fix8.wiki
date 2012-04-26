@@ -145,3 +145,5 @@ The protocol logger logs every inbound and outbound FIX message. These are the r
 Your session can send messages to this logger using @Session::plog()@. You can choose to not have a protocol logger by passing 0 to the constructor for this parameter.
 
 1. See "cfengine":http://cfengine.com/
+
+h4. Next: "The fix8 printer":https://github.com/dakka/fix8/wiki/The-Fix8-printer
