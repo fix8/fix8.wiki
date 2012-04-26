@@ -49,3 +49,5 @@ if (grnoul)
 </code></pre>
 
 Loop through the repeating elements, using @GroupBase::size()@ to indicate the number of repeating elements. Declare an instance of the field you wish to extract and call @GroupBase::get_element(n)@. With this pointer call @MessageBase::get()@ as above to extract the field.
+
+h4. Next: "Using the loggers":https://github.com/dakka/fix8/wiki/Using-the-loggers
