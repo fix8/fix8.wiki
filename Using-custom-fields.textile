@@ -184,3 +184,5 @@ In your application, you need to instantiate your @customfield@ object prior to 
 h2. e. Message construction and @post_msg_ctor@
 
 When you construct a new message that contains any custom fields, the framework will automatically call your @post_msg_ctor@ with a pointer to your message. This will then add the custom field traits needed by the framework. For example.
+
+h4. Next: "Message recycling":https://github.com/dakka/fix8/wiki/Message-recycling
