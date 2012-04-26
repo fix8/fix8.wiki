@@ -93,3 +93,5 @@ if USECOMPRESSION
 texgw_LDFLAGS += -lz
 endif
 </code></pre>
+
+h4. Next: "Using the generated code":https://github.com/dakka/fix8/wiki/Using-the-generated-code
