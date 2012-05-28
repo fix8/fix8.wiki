@@ -4,13 +4,16 @@ h2. a. Usage
 
 <pre><code>./f8c -- compile FIX xml schema
 
-Usage: f8c [-Vdhiknoprstvx] <input xml schema>
+Usage: f8c [-NVcdfhiknoprstvx] <input xml schema>
+   -N,--nounique           do not enforce unique field parsing (default false)
    -V,--verbose            be more verbose when processing
+   -c,--classes <server|client> generate user session classes (default no)
    -d,--dump               dump 1st pass parsed source xml file, exit
+   -f,--fields             generate code for all defined fields even if they are not used in any message (default no)
    -h,--help               help, this screen
    -i,--ignore             ignore errors, attempt to generate code anyhow (default no)
    -k,--keep               retain generated temporaries even if there are errors (.*.tmp)
-   -n,--namespace <ns>     namespace to place generated code in (default FIXMmvv e.g. FIX5000)
+   -n,--namespace <ns>     namespace to place generated code in (default FIXMmvv e.g. FIX4400)
    -o,--odir <file>        output target directory (default ./)
    -p,--prefix <prefix>    output filename prefix (default Myfix)
    -r,--retain             retain 1st pass code (default delete)
@@ -21,6 +24,7 @@ Usage: f8c [-Vdhiknoprstvx] <input xml schema>
 e.g.
    f8c -p Texfix -n TEX myfix.xml
    f8c -rp Texfix -n TEX -x ../schema/FIXT11.xml myfix.xml
+   f8c -p Texfix -n TEX -c client -x ../schema/FIXT11.xml myfix.xml
 </code></pre>
 
 h2. b. Choose your namespace
