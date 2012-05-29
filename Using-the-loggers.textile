@@ -4,7 +4,7 @@ Fix8 provides a number of useful, high performance logging classes. All are desi
 
 h2. b. The logger classes
 
-The fix8 logger classes all derive from @FIX8::Logger@. By default, this class logs everything to @cout@. This is probably not very useful however it is a complete asynchronous thread delegated logging metaphor.
+The fix8 logger classes all derive from @FIX8::Logger@. By default, this class logs everything to @cout@. This is probably not very useful however it is a complete asynchronous thread delegated logging idiom.
 
 h3. b.1 Logflags
 
@@ -18,7 +18,7 @@ All the logger classes take at least one parameter - @Logger::LogFlags@. This en
 |@thread@|Prefix message with a thread identifier (@A-Z@) | __any__|
 |@direction@|Prefix message with a "in" or "out" depending on the direction of the message. | __any__, protocol only|
 
-You can set bits on an @ebitset@ object using the inserter operator. The following example turns on soe of the above settings:
+You can set bits on an @ebitset@ object using the inserter operator. The following example turns on some of the above settings:
 
 <pre><code>Logger::LogFlags logflags;
 logflags << Logger::timestamp << Logger::sequence << Logger::thread;
