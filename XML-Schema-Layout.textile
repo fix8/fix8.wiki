@@ -4,9 +4,9 @@ The _QuickFix_ framework provides most of the basic FIX functionality in LiquidF
 
 h1. The XML Schema
 
-A user application can select from a standard set of FIX versions (currently FIX 4.\[0-4\]). They may alternatively provide a FIX schema replacement, which can be incorporated into the standard set. For example, the SFE uses a highly modified non-standard FIX variant. This is named @FIX40SFE@ and co-exists with the other standard FIX versions. The schema files live in @./reactor/src/exchange/liquidFix/quickfix/spec/schemas@. See [http://fixprotocol.org/specifications/] for more detail about FIX versions.
+A user application can select from a standard set of FIX versions (currently FIX 4.[0-4]). They may alternatively provide a FIX schema replacement, which can be incorporated into the standard set. For example, the SFE uses a highly modified non-standard FIX variant. This is named @FIX40SFE@ and co-exists with the other standard FIX versions. The schema files live in @./schemas@. See "FIX":http://fixprotocol.org/specifications/ for more detail about FIX versions.
 
-Each FIX variant is represented within _QuickFix_ through an [xml|http://en.wikipedia.org/wiki/Xml] schema, supplied in an xml file. These files are used in two ways:
+Each FIX variant is represented within _QuickFix_ through an "xml":http://en.wikipedia.org/wiki/Xml schema, supplied in an xml file. These files are used in two ways:
 # as an input to the C++ code and metadata generation
 # to validate inbound FIX messages
 
