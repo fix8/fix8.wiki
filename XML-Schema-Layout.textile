@@ -1,16 +1,8 @@
-h1. Introduction
-
-The _QuickFix_ framework provides most of the basic FIX functionality in LiquidFix. LiquidFix manages various _QuickFix_ objects as well as managing the 'backend' with Reactor. Integration of LiquidFix and _QuickFix_ is primarily achieved by inheritance. Inbound and outbound 'hooks' provide an application with access to _QuickFix_ messages.
-
 h1. The XML Schema
 
-A user application can select from a standard set of FIX versions (currently FIX 4.[0-4]). They may alternatively provide a FIX schema replacement, which can be incorporated into the standard set. For example, the SFE uses a highly modified non-standard FIX variant. This is named @FIX40SFE@ and co-exists with the other standard FIX versions. The schema files live in @./schemas@. See "FIX":http://fixprotocol.org/specifications/ for more detail about FIX versions.
+A user application can select from a standard set of FIX versions. They may alternatively provide a FIX schema replacement, which can be incorporated into the standard set. The schema files live in @./schemas@. See "FIX":http://fixprotocol.org/specifications/ for more detail about FIX versions.
 
-Each FIX variant is represented within _QuickFix_ through an "xml":http://en.wikipedia.org/wiki/Xml schema, supplied in an xml file. These files are used in two ways:
-# as an input to the C++ code and metadata generation
-# to validate inbound FIX messages
-
-It is not necessary to supply the xml files for either purpose however without them, _QuickFIX_ cannot enforce any message semantics indicated for a FIX variant, or any domain validation (for example, domain values, field cardinality, etc). Additionally, without a specified schema, you cannot process messages with repeating groups.
+Each FIX variant is represented in FIX8 through an "xml":http://en.wikipedia.org/wiki/Xml schema, supplied in an xml file. 
 
 h2. Importing, preparation and layout
 
@@ -21,11 +13,11 @@ h3. 1. @fix@ element
 The first enclosing node must be @"fix"@ and must contain three attributes:
 # @major@ - the major FIX version
 # @minor@ - the minor FIX version
-# @ns@ - the _QuickFix_ namespace prefix
+# @ns@ - the namespace prefix
 
 For example
 <pre><code>
-<fix major="4" minor="0" ns="SFE">
+<fix major="4" minor="0" ns="TEX">
 <header>
    <field name="BeginString" required="Y"/>
    <field name="BodyLength" required="Y"/
@@ -180,29 +172,6 @@ For example:
 
 </code></pre>
 
-The generated class will be contained by the enclosing message and referred to by the group name. In the above examples these are @NoAskLevels@ and @NoBidLevels@. These two instances are treated as if they were integer fields, whose value is the number of repeating elements to follow. The following code indicates the correct way to extract repeating groups and their fields:
-
-<pre><code>
-FIX::NoAskLevels noAskLevels(0);
-domu.get(noAskLevels, false);
-for (int ii(0); ii < noAskLevels; ++ii)
-{
-   try
-   {
-      FIX40SFE::DepthOfMarketUpdate::NoAskLevels noAskLevelsGroup;
-      domu.getGroup(ii + 1, noAskLevelsGroup);
-      FIX::AskPrice askPrice;
-      noAskLevelsGroup.get(askPrice, false);
-      FIX::AskVol askVol;
-      noAskLevelsGroup.get(askVol, false);
-      depth.AppendAsk(static_cast<rsInt64>(askVol), rsFixedDecimal(askPrice, decIndic));
-   }
-   catch (FIX::FieldNotFound& what)
-   {
-      MSGLOG_DEBUG << "DepthOfMarketUpdate: Ask Field not found: %s" << what.field << go;
-   }
-}
-</code></pre>
 
 h3. 8. @fields@ element
 
