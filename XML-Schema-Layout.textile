@@ -16,21 +16,18 @@ The first enclosing node must be @"fix"@ and must contain three attributes:
 # @ns@ - the namespace prefix
 
 For example
-<pre><code>
-<fix major="4" minor="0" ns="TEX">
+<pre><code><fix major="4" minor="0" ns="TEX">
 <header>
    <field name="BeginString" required="Y"/>
    <field name="BodyLength" required="Y"/
 .
 .
-.
-</code></pre>
+.</code></pre>
 
 h2. 2. @header@ element
 
 This element is required and defines the layout of the FIX message header. There are a number of mandatory fields which must be defined. In all other respects this message conforms to the rules for all fix @message@ (see below). For example:
-<pre><code>
-.
+<pre><code>.
 .
 .
 <header>
@@ -48,14 +45,12 @@ This element is required and defines the layout of the FIX message header. There
 </header>
 .
 .
-.
-</code></pre>
+.</code></pre>
 
 h3. 3. @trailer@ element
 
 This element is required and defines the layout of the FIX message trailer. There are a number of mandatory fields which must be defined, including @CheckSum@. In all other respects this message conforms to the rules for all fix @message@ (see below). For example:
-<pre><code>
-.
+<pre><code>.
 .
 .
 <trailer>
@@ -65,14 +60,12 @@ This element is required and defines the layout of the FIX message trailer. Ther
 </trailer>
 .
 .
-.
-</code></pre>
+.</code></pre>
 
 h3. 4. @messages@ element
 
 This enclosing node must be present. It will contain all message definitions for this schema. For example:
-<pre><code>
-<messages>
+<pre><code><messages>
    <message name="Heartbeat" msgtype="0" msgcat="admin">
       <field name="TestReqID" required="N" />
    </message>
@@ -80,8 +73,7 @@ This enclosing node must be present. It will contain all message definitions for
 .
 .
 .
-</messages>
-</code></pre>
+</messages></code></pre>
 
 h3. 5. @message@ element
 
@@ -91,8 +83,7 @@ Each FIX message has exactly one @message@ element. Within each message a list o
 # @msgcat@ - the message catagory; currently either @"app"@ or @"admin"@
 
 For example:
-<pre><code>
-.
+<pre><code>.
 .
 .
 <message name="CustomMarketUpdate" msgtype="U18" msgcat="app">
@@ -107,8 +98,7 @@ For example:
 </message>
 .
 .
-.
-</code></pre>
+.</code></pre>
 
 h3. 6. Message @field@ element
 
@@ -116,8 +106,7 @@ Each FIX message must have at least one @field@ element. The field must contain 
 # @required@ - @"Y"@ or @"N"@
 
 For example:
-<pre><code>
-.
+<pre><code>.
 .
 .
 <field name="OrderID" required="Y"/>
@@ -139,8 +128,7 @@ For example:
 <field name="ExecInst" required="N"/>
 .
 .
-.
-</code></pre>
+.</code></pre>
 
 h3. 7. Message @group@ element
 
@@ -149,8 +137,7 @@ Any FIX message may contain one or more repeating groups. Within in each group i
 # @required@ - @"Y"@ or @"N"@
 
 For example:
-<pre><code>
-.
+<pre><code>.
 .
 .
 <message name="DepthOfMarketUpdate" msgtype="U15" msgcat="app">
@@ -168,16 +155,13 @@ For example:
 </message>
 .
 .
-.
-
-</code></pre>
+.</code></pre>
 
 
 h3. 8. @fields@ element
 
 This enclosing node must be present. It will contain all the field tag definitions for this schema that appear elsewhere in the @message@ definition. For example:
-<pre><code>
-.
+<pre><code>.
 .
 .
 <fields>
@@ -185,8 +169,7 @@ This enclosing node must be present. It will contain all the field tag definitio
 .
 .
 .
-</fields>
-</code></pre>
+</fields></code></pre>
 
 h3. 9. Field @field@ element
 
@@ -196,8 +179,7 @@ All fields previously referred to in messages in the @messages@ section must be 
 # @type@ - the field type (see @./quickfix/src/C++/fieldTypes.h@)
 
 If specific enumerations are required, use the @value@ element (see below). For example:
-<pre><code>
-.
+<pre><code>.
 .
 .
 <fields>
@@ -208,8 +190,7 @@ If specific enumerations are required, use the @value@ element (see below). For 
 .
 .
 .
-</fields>
-</code></pre>
+</fields></code></pre>
 
 h3. 10. Field @value@ element
 
@@ -218,8 +199,7 @@ This element can be used to declare a set of domain values for a particular fiel
 # @description@ - a description of the field (should be one word or an underscored sentence)
 
 For example:
-<pre><code>
-.
+<pre><code>.
 .
 .
 <field number="5048" name="SendMsgType" type="STRING">
@@ -229,5 +209,4 @@ For example:
 </field>
 .
 .
-.
-</code></pre>
+.</code></pre>
