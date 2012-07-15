@@ -48,4 +48,4 @@ h2. D. Miscellaneous
 
 h2. Appendix
 
-# "A. Using the generated code":https://github.com/dakka/fix8/wiki/Using-the-generated-code
+# "A. Using the generated code":https://github.com/dakka/fix8/wiki/XML-Schema-Layout
