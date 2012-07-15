@@ -13,10 +13,15 @@ h3. 1. @fix@ element
 The first enclosing node must be @"fix"@ and must contain three attributes:
 # @major@ - the major FIX version
 # @minor@ - the minor FIX version
-# @ns@ - the namespace prefix
+# @type@ - either @FIX@ or @FIXT@
+
+and optionally
+
+# @servicepack@ - servicepack number
 
 For example
-<pre><code><fix major="4" minor="0" ns="TEX">
+
+<pre><code><fix major="4" minor="0" type="FIX">
 <header>
    <field name="BeginString" required="Y"/>
    <field name="BodyLength" required="Y"/
