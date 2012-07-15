@@ -1,0 +1,264 @@
+h1. Introduction
+
+The _QuickFix_ framework provides most of the basic FIX functionality in LiquidFix. LiquidFix manages various _QuickFix_ objects as well as managing the 'backend' with Reactor. Integration of LiquidFix and _QuickFix_ is primarily achieved by inheritance. Inbound and outbound 'hooks' provide an application with access to _QuickFix_ messages.
+
+h1. The XML Schema
+
+A user application can select from a standard set of FIX versions (currently FIX 4.\[0-4\]). They may alternatively provide a FIX schema replacement, which can be incorporated into the standard set. For example, the SFE uses a highly modified non-standard FIX variant. This is named {{FIX40SFE}} and co-exists with the other standard FIX versions. The schema files live in {{./reactor/src/exchange/liquidFix/quickfix/spec/schemas}}. See [http://fixprotocol.org/specifications/] for more detail about FIX versions.
+
+Each FIX variant is represented within _QuickFix_ through an [xml|http://en.wikipedia.org/wiki/Xml] schema, supplied in an xml file. These files are used in two ways:
+# as an input to the C++ code and metadata generation
+# to validate inbound FIX messages
+
+It is not necessary to supply the xml files for either purpose however without them, _QuickFIX_ cannot enforce any message semantics indicated for a FIX variant, or any domain validation (for example, domain values, field cardinality, etc). Additionally, without a specified schema, you cannot process messages with repeating groups.
+
+h2. Importing, preparation and layout
+
+If you wish to use a customised FIX version, the first step is to create (or import) an xml schema file. This file must conform to following naming conventions for message elements.
+
+h3. {{fix}} element
+
+The first enclosing node must be {{"fix"}} and must contain three attributes:
+# {{major}} - the major FIX version
+# {{minor}} - the minor FIX version
+# {{ns}} - the _QuickFix_ namespace prefix
+
+For example
+<pre><code>
+<fix major="4" minor="0" ns="SFE">
+<header>
+   <field name="BeginString" required="Y"/>
+   <field name="BodyLength" required="Y"/
+.
+.
+.
+</code></pre>
+
+h2. {{header}} element
+
+This element is required and defines the layout of the FIX message header. There are a number of mandatory fields which must be defined. In all other respects this message conforms to the rules for all fix {{message}} (see below). For example:
+<pre><code>
+.
+.
+.
+<header>
+   <field name="BeginString" required="Y"/>
+   <field name="BodyLength" required="Y"/>
+   <field name="MsgType" required="Y"/>
+   <field name="TargetCompID" required="N"/>
+   <field name="SenderCompID" required="Y"/>
+   <field name="MsgSeqNum" required="Y"/>
+   <field name="SessionNo" required="Y"/>
+   <field name="SenderSubID" required="N"/>
+   <field name="PossDupFlag" required="N"/>
+   <field name="SendingTime" required="Y"/>
+   <field name="OrigSendingTime" required="N"/>
+</header>
+.
+.
+.
+</code></pre>
+
+h3. {{trailer}} element
+
+This element is required and defines the layout of the FIX message trailer. There are a number of mandatory fields which must be defined, including {{CheckSum}}. In all other respects this message conforms to the rules for all fix {{message}} (see below). For example:
+<pre><code>
+.
+.
+.
+<trailer>
+   <field name="SignatureLength" required="N" />
+   <field name="Signature" required="N" />
+   <field name="CheckSum" required="Y" />
+</trailer>
+.
+.
+.
+</code></pre>
+
+h3. {{messages}} element
+
+This enclosing node must be present. It will contain all message definitions for this schema. For example:
+<pre><code>
+<messages>
+   <message name="Heartbeat" msgtype="0" msgcat="admin">
+      <field name="TestReqID" required="N" />
+   </message>
+   <message name="Logon" msgtype="A" msgcat="admin">
+.
+.
+.
+</messages>
+</code></pre>
+
+h3. {{message}} element
+
+Each FIX message has exactly one {{message}} element. Within each message a list of fields and or repeating group elements can be specified. The message element itself must contain the following three attributes:
+# {{name}} - the message name (must be a single word)
+# {{msgtype}} - the FIX message tag (may be more than one character)
+# {{msgcat}} - the message catagory; currently either {{"app"}} or {{"admin"}}
+
+For example:
+<pre><code>
+.
+.
+.
+<message name="CustomMarketUpdate" msgtype="U18" msgcat="app">
+   <field name="UserMsgCat" required="N"/>
+   <field name="CustomVolume" required="Y"/>
+   <group name="UserNoLegs" required="N">
+      <field name="Symbol" required="N"/>
+      <field name="Price" required="N"/>
+      <field name="UserLegVolumeRatio" required="N"/>
+      <field name="UserLegSide" required="N"/>
+   </group>
+</message>
+.
+.
+.
+</code></pre>
+
+h3. Message {{field}} element
+
+Each FIX message must have at least one {{field}} element. The field must contain the following attribute:
+# {{required}} - {{"Y"}} or {{"N"}}
+
+For example:
+<pre><code>
+.
+.
+.
+<field name="OrderID" required="Y"/>
+<field name="ClOrdID" required="N"/>
+<field name="ExecID" required="N"/>
+<field name="ExecTransType" required="Y"/>
+<field name="OrdStatus" required="Y"/>
+<field name="OrdRejReason" required="N"/>
+<field name="Account" required="N"/>
+<field name="Symbol" required="Y"/>
+<field name="Side" required="N"/>
+<field name="OrderQty" required="Y"/>
+<field name="Price" required="N"/>
+<field name="LastShares" required="N"/>
+<field name="ExDestination" required="N"/>
+<field name="CumQty" required="Y"/>
+<field name="TransactTime" required="N"/>
+<field name="ProcessCode" required="N"/>
+<field name="ExecInst" required="N"/>
+.
+.
+.
+</code></pre>
+
+h3. Message {{group}} element
+
+Any FIX message may contain one or more repeating groups. Within in each group is a set of fields (much the same as a normal message). The group must contain the following attributes:
+# {{name}} - the name of the group (this must correspond to the mandatory field indicating the number of repeating elements to follow). _QuickFix_ will create an integer field in the enclosing message that specifies the number of elements.
+# {{required}} - {{"Y"}} or {{"N"}}
+
+For example:
+<pre><code>
+.
+.
+.
+<message name="DepthOfMarketUpdate" msgtype="U15" msgcat="app">
+   <field name="UserMsgCat" required="N"/>
+   <field name="Symbol" required="Y"/>
+   <field name="ReferenceNo" required="Y"/>
+   <group name="NoAskLevels" required="N">
+      <field name="AskPrice" required="N"/>
+      <field name="AskVol" required="N"/>
+   </group>
+   <group name="NoBidLevels" required="N">
+      <field name="BidPrice" required="N"/>
+      <field name="BidVol" required="N"/>
+   </group>
+</message>
+.
+.
+.
+
+</code></pre>
+
+The generated class will be contained by the enclosing message and referred to by the group name. In the above examples these are {{NoAskLevels}} and {{NoBidLevels}}. These two instances are treated as if they were integer fields, whose value is the number of repeating elements to follow. The following code indicates the correct way to extract repeating groups and their fields:
+
+<pre><code>
+FIX::NoAskLevels noAskLevels(0);
+domu.get(noAskLevels, false);
+for (int ii(0); ii < noAskLevels; ++ii)
+{
+   try
+   {
+      FIX40SFE::DepthOfMarketUpdate::NoAskLevels noAskLevelsGroup;
+      domu.getGroup(ii + 1, noAskLevelsGroup);
+      FIX::AskPrice askPrice;
+      noAskLevelsGroup.get(askPrice, false);
+      FIX::AskVol askVol;
+      noAskLevelsGroup.get(askVol, false);
+      depth.AppendAsk(static_cast<rsInt64>(askVol), rsFixedDecimal(askPrice, decIndic));
+   }
+   catch (FIX::FieldNotFound& what)
+   {
+      MSGLOG_DEBUG << "DepthOfMarketUpdate: Ask Field not found: %s" << what.field << go;
+   }
+}
+</code></pre>
+
+h3. {{fields}} element
+
+This enclosing node must be present. It will contain all the field tag definitions for this schema that appear elsewhere in the {{message}} definition. For example:
+<pre><code>
+.
+.
+.
+<fields>
+   <field number="1" name="Account" type="STRING"/>
+.
+.
+.
+</fields>
+</code></pre>
+
+h3. Field {{field}} element
+
+All fields previously referred to in messages in the {{messages}} section must be defined here. Each field must contain the following attributes:
+# {{number}} - the FIX tag number
+# {{name}} - the message field name (the same as used in message definitions)
+# {{type}} - the field type (see {{./quickfix/src/C++/fieldTypes.h}})
+
+If specific enumerations are required, use the {{value}} element (see below). For example:
+<pre><code>
+.
+.
+.
+<fields>
+   <field number="1" name="Account" type="STRING"/>
+   <field number="7" name="BeginSeqNo" type="INT"/>
+   <field number="8" name="BeginString" type="STRING"/>
+   <field number="9" name="BodyLength" type="INT"/>
+.
+.
+.
+</fields>
+</code></pre>
+
+h3. Field {{value}} element
+
+This element can be used to declare a set of domain values for a particular field. By declaring a domain set you are also instructing _QuickFix_ to reject any value that is _not_ in the set. Each value must contain the following attributes:
+# {{enum}} - the enumeration value (either an integer or a character)
+# {{description}} - a description of the field (should be one word or an underscored sentence)
+
+For example:
+<pre><code>
+.
+.
+.
+<field number="5048" name="SendMsgType" type="STRING">
+   <value enum="0" description="UserId_To_From"/>
+   <value enum="1" description="SYCOM_Operations_To_From"/>
+   <value enum="2" description="All_Users_To"/>
+</field>
+.
+.
+.
+</code></pre>
