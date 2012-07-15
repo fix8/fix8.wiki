@@ -4,7 +4,7 @@ The _QuickFix_ framework provides most of the basic FIX functionality in LiquidF
 
 h1. The XML Schema
 
-A user application can select from a standard set of FIX versions (currently FIX 4.\[0-4\]). They may alternatively provide a FIX schema replacement, which can be incorporated into the standard set. For example, the SFE uses a highly modified non-standard FIX variant. This is named {{FIX40SFE}} and co-exists with the other standard FIX versions. The schema files live in {{./reactor/src/exchange/liquidFix/quickfix/spec/schemas}}. See [http://fixprotocol.org/specifications/] for more detail about FIX versions.
+A user application can select from a standard set of FIX versions (currently FIX 4.\[0-4\]). They may alternatively provide a FIX schema replacement, which can be incorporated into the standard set. For example, the SFE uses a highly modified non-standard FIX variant. This is named @FIX40SFE@ and co-exists with the other standard FIX versions. The schema files live in @./reactor/src/exchange/liquidFix/quickfix/spec/schemas@. See [http://fixprotocol.org/specifications/] for more detail about FIX versions.
 
 Each FIX variant is represented within _QuickFix_ through an [xml|http://en.wikipedia.org/wiki/Xml] schema, supplied in an xml file. These files are used in two ways:
 # as an input to the C++ code and metadata generation
@@ -16,12 +16,12 @@ h2. Importing, preparation and layout
 
 If you wish to use a customised FIX version, the first step is to create (or import) an xml schema file. This file must conform to following naming conventions for message elements.
 
-h3. {{fix}} element
+h3. 1. @fix@ element
 
-The first enclosing node must be {{"fix"}} and must contain three attributes:
-# {{major}} - the major FIX version
-# {{minor}} - the minor FIX version
-# {{ns}} - the _QuickFix_ namespace prefix
+The first enclosing node must be @"fix"@ and must contain three attributes:
+# @major@ - the major FIX version
+# @minor@ - the minor FIX version
+# @ns@ - the _QuickFix_ namespace prefix
 
 For example
 <pre><code>
@@ -34,9 +34,9 @@ For example
 .
 </code></pre>
 
-h2. {{header}} element
+h2. 2. @header@ element
 
-This element is required and defines the layout of the FIX message header. There are a number of mandatory fields which must be defined. In all other respects this message conforms to the rules for all fix {{message}} (see below). For example:
+This element is required and defines the layout of the FIX message header. There are a number of mandatory fields which must be defined. In all other respects this message conforms to the rules for all fix @message@ (see below). For example:
 <pre><code>
 .
 .
@@ -59,9 +59,9 @@ This element is required and defines the layout of the FIX message header. There
 .
 </code></pre>
 
-h3. {{trailer}} element
+h3. 3. @trailer@ element
 
-This element is required and defines the layout of the FIX message trailer. There are a number of mandatory fields which must be defined, including {{CheckSum}}. In all other respects this message conforms to the rules for all fix {{message}} (see below). For example:
+This element is required and defines the layout of the FIX message trailer. There are a number of mandatory fields which must be defined, including @CheckSum@. In all other respects this message conforms to the rules for all fix @message@ (see below). For example:
 <pre><code>
 .
 .
@@ -76,7 +76,7 @@ This element is required and defines the layout of the FIX message trailer. Ther
 .
 </code></pre>
 
-h3. {{messages}} element
+h3. 4. @messages@ element
 
 This enclosing node must be present. It will contain all message definitions for this schema. For example:
 <pre><code>
@@ -91,12 +91,12 @@ This enclosing node must be present. It will contain all message definitions for
 </messages>
 </code></pre>
 
-h3. {{message}} element
+h3. 5. @message@ element
 
-Each FIX message has exactly one {{message}} element. Within each message a list of fields and or repeating group elements can be specified. The message element itself must contain the following three attributes:
-# {{name}} - the message name (must be a single word)
-# {{msgtype}} - the FIX message tag (may be more than one character)
-# {{msgcat}} - the message catagory; currently either {{"app"}} or {{"admin"}}
+Each FIX message has exactly one @message@ element. Within each message a list of fields and or repeating group elements can be specified. The message element itself must contain the following three attributes:
+# @name@ - the message name (must be a single word)
+# @msgtype@ - the FIX message tag (may be more than one character)
+# @msgcat@ - the message catagory; currently either @"app"@ or @"admin"@
 
 For example:
 <pre><code>
@@ -118,10 +118,10 @@ For example:
 .
 </code></pre>
 
-h3. Message {{field}} element
+h3. 6. Message @field@ element
 
-Each FIX message must have at least one {{field}} element. The field must contain the following attribute:
-# {{required}} - {{"Y"}} or {{"N"}}
+Each FIX message must have at least one @field@ element. The field must contain the following attribute:
+# @required@ - @"Y"@ or @"N"@
 
 For example:
 <pre><code>
@@ -150,11 +150,11 @@ For example:
 .
 </code></pre>
 
-h3. Message {{group}} element
+h3. 7. Message @group@ element
 
 Any FIX message may contain one or more repeating groups. Within in each group is a set of fields (much the same as a normal message). The group must contain the following attributes:
-# {{name}} - the name of the group (this must correspond to the mandatory field indicating the number of repeating elements to follow). _QuickFix_ will create an integer field in the enclosing message that specifies the number of elements.
-# {{required}} - {{"Y"}} or {{"N"}}
+# @name@ - the name of the group (this must correspond to the mandatory field indicating the number of repeating elements to follow). _QuickFix_ will create an integer field in the enclosing message that specifies the number of elements.
+# @required@ - @"Y"@ or @"N"@
 
 For example:
 <pre><code>
@@ -180,7 +180,7 @@ For example:
 
 </code></pre>
 
-The generated class will be contained by the enclosing message and referred to by the group name. In the above examples these are {{NoAskLevels}} and {{NoBidLevels}}. These two instances are treated as if they were integer fields, whose value is the number of repeating elements to follow. The following code indicates the correct way to extract repeating groups and their fields:
+The generated class will be contained by the enclosing message and referred to by the group name. In the above examples these are @NoAskLevels@ and @NoBidLevels@. These two instances are treated as if they were integer fields, whose value is the number of repeating elements to follow. The following code indicates the correct way to extract repeating groups and their fields:
 
 <pre><code>
 FIX::NoAskLevels noAskLevels(0);
@@ -204,9 +204,9 @@ for (int ii(0); ii < noAskLevels; ++ii)
 }
 </code></pre>
 
-h3. {{fields}} element
+h3. 8. @fields@ element
 
-This enclosing node must be present. It will contain all the field tag definitions for this schema that appear elsewhere in the {{message}} definition. For example:
+This enclosing node must be present. It will contain all the field tag definitions for this schema that appear elsewhere in the @message@ definition. For example:
 <pre><code>
 .
 .
@@ -219,14 +219,14 @@ This enclosing node must be present. It will contain all the field tag definitio
 </fields>
 </code></pre>
 
-h3. Field {{field}} element
+h3. 9. Field @field@ element
 
-All fields previously referred to in messages in the {{messages}} section must be defined here. Each field must contain the following attributes:
-# {{number}} - the FIX tag number
-# {{name}} - the message field name (the same as used in message definitions)
-# {{type}} - the field type (see {{./quickfix/src/C++/fieldTypes.h}})
+All fields previously referred to in messages in the @messages@ section must be defined here. Each field must contain the following attributes:
+# @number@ - the FIX tag number
+# @name@ - the message field name (the same as used in message definitions)
+# @type@ - the field type (see @./quickfix/src/C++/fieldTypes.h@)
 
-If specific enumerations are required, use the {{value}} element (see below). For example:
+If specific enumerations are required, use the @value@ element (see below). For example:
 <pre><code>
 .
 .
@@ -242,11 +242,11 @@ If specific enumerations are required, use the {{value}} element (see below). Fo
 </fields>
 </code></pre>
 
-h3. Field {{value}} element
+h3. 10. Field @value@ element
 
 This element can be used to declare a set of domain values for a particular field. By declaring a domain set you are also instructing _QuickFix_ to reject any value that is _not_ in the set. Each value must contain the following attributes:
-# {{enum}} - the enumeration value (either an integer or a character)
-# {{description}} - a description of the field (should be one word or an underscored sentence)
+# @enum@ - the enumeration value (either an integer or a character)
+# @description@ - a description of the field (should be one word or an underscored sentence)
 
 For example:
 <pre><code>
