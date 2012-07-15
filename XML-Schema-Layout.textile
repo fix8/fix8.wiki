@@ -24,7 +24,7 @@ For example
 .
 .</code></pre>
 
-h2. 2. @header@ element
+h3. 2. @header@ element
 
 This element is required and defines the layout of the FIX message header. There are a number of mandatory fields which must be defined. In all other respects this message conforms to the rules for all fix @message@ (see below). For example:
 <pre><code>.
