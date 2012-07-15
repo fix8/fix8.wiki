@@ -46,3 +46,6 @@ h2. D. Miscellaneous
 
 # "TODO":https://github.com/dakka/fix8/wiki/TODO
 
+h2. Appendix
+
+# "A. Using the generated code":https://github.com/dakka/fix8/wiki/Using-the-generated-code
