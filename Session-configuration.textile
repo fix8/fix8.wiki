@@ -166,7 +166,7 @@ h2. b. Using Environment variables
 
 You can embed environment variables and commands with any xml value or attribute using the following syntax.
 
-h3. Environment variables @${XXX}
+h3. Environment variables @${XXX}@
 
 You can replace any fragment of an xml value or attribute with an environment variable, as follows:
 <pre><code>.
@@ -181,7 +181,7 @@ You can replace any fragment of an xml value or attribute with an environment va
 
 In this example, the string @${LOGDIR}@ is replaced with the environment variable @LOGDIR@ if it exists. For example, if the environment variable was set to @/var/log/prod@ the resulting string would be @/var/log/prod/hf_client_protocol.log@
 
-h3. Command execution variables @!{XXX}
+h3. Command execution variables @!{XXX}@
 
 You can replace any fragment of an xml value or attribute with the result of a shell command. Only the first line of the result is made available, as follows:
 <pre><code>.
