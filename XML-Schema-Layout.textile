@@ -216,14 +216,6 @@ For example:
 .
 .</code></pre>
 
-h2. Using Environment variables
-
-You can embed environment variables and commands with any xml value or attribute using the following syntax.
-
-.h3 Environment variables
-
-The xnml
-
 h2. Using Xincludes
 
 You can break up your xml schema into separate xml files and include them into your main xml file with include statement. The fix8 xml parser supports a limited subset of the XInclude specification. The following example illustrates this:
