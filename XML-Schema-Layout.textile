@@ -240,4 +240,4 @@ In this example, additional fields are defined in a separate xml file called @ex
 Note the following:
 * The xml in the inclusion must be properly formed and be within a root element. The root element name is ignored.
 * If the file cannot be found, parsing will cease. There is no definable fallback behaviour.
-* You can use environment variables and commands in the filename.
+* You can use environment variables and commands in the filename (see https://github.com/dakka/fix8/wiki/Session-configuration)
