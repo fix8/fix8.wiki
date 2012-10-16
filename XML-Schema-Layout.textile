@@ -215,3 +215,23 @@ For example:
 .
 .
 .</code></pre>
+
+h2. Using Xincludes
+
+You can break up your xml schema into separate xml files and include them into your main xml file with include statement. The fix8 xml parser supports a limited subset of the XInclude specification. The following example illustrates this:
+
+<pre><code>
+.
+.
+.
+   <field number="1" name="Account" type="STRING"/>
+.
+.
+.
+<xs:include href="./extra_fields.xml"/>
+
+</fields>
+
+
+</code></pre>
+
