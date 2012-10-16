@@ -169,8 +169,7 @@ You can embed environment variables and commands with any xml value or attribute
 h3. Environment variables
 
 You can replace any fragment of an xml value or attribute with an environment variable, as follows:
-<pre><code>
-.
+<pre><code>.
 .
 .
    <log  name="protocol_log_with_attributes"  type="protocol"
@@ -180,6 +179,19 @@ You can replace any fragment of an xml value or attribute with an environment va
 .
 .</code></pre>
 
-In this emample, the string @${LOGDIR}@ is replaced with the environment variable @LOGDIR@ if it exists. For example, if the environment variable was set to @/var/log/prod@ the resulting string would be @/var/log/prod/hf_client_protocol.log@
+In this example, the string @${LOGDIR}@ is replaced with the environment variable @LOGDIR@ if it exists. For example, if the environment variable was set to @/var/log/prod@ the resulting string would be @/var/log/prod/hf_client_protocol.log@
 
-The xnml
+h3. Command execution variables
+
+You can replace any fragment of an xml value or attribute with the result of a shell command. Onlhy the first line of the result is made available, as follows:
+<pre><code>.
+.
+.
+   <log  name="protocol_log_with_attributes"  type="protocol"
+         filename="!{echo $LOGDIR/`date +%Y%m%d`/log}/hf_client_protocol.log" rotation="5"
+         flags="sequence|append|direction|compress"/>
+.
+.
+.</code></pre>
+
+In this example, the string @${LOGDIR}@ is replaced with the environment variable @LOGDIR@ if it exists. Then, the entire string @!{echo $LOGDIR/`date +%Y%m%d`/log}@ is replaced with the result of the command give. For example, if the environment variable was set to @/var/log/prod@ the resulting string would be @/var/log/prod/20121016/log/hf_client_protocol.log@
