@@ -159,9 +159,6 @@ h6. 3. flags
 
 The @flags@ correspond to the logger flags described in "Using the loggers":https://github.com/dakka/fix8/wiki/Using-the-loggers. These values should be separated by the '|' character.
 
-h4. Next: "Constructing a new message":https://github.com/dakka/fix8/wiki/Constructing-a-new-message
-
-
 h2. b. Using Environment variables
 
 You can embed environment variables and commands with any xml value or attribute using the following syntax.
@@ -195,3 +192,5 @@ You can replace any fragment of an xml value or attribute with the result of a s
 .</code></pre>
 
 In this example, the string @${LOGDIR}@ is replaced with the environment variable @LOGDIR@ if it exists. Then, the entire string @!{echo $LOGDIR/`date +%Y%m%d`/log}@ is replaced with the result of the command give. For example, if the environment variable was set to @/var/log/prod@ the resulting string would be @/var/log/prod/20121016/log/hf_client_protocol.log@
+
+h4. Next: "Constructing a new message":https://github.com/dakka/fix8/wiki/Constructing-a-new-message
