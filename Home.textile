@@ -1,5 +1,5 @@
-h1. The wiki has moved
+This wiki has moved
 
-Check out our new "Wiki":https://fix8engine.atlassian.net/wiki
+h1. Check out our new "Wiki":https://fix8engine.atlassian.net/wiki
 
-h1. The wiki has moved
+h4. (we've moved to confluence...)
