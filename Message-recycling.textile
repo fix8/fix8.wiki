@@ -1,3 +1,0 @@
-h2. a. Introduction
-
-Normally to send a message you would @new@ up the object, populate the appropriate fields and send the message. The framework will deallocate the message after it has been sent. When message recycling is enabled, the framework will not delete messages after they have been transmitted. Instead, the framework will clear the @in_use@ flag, allowing the message to be reused again.
