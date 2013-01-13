@@ -35,10 +35,12 @@ The basic directory layout is as follows:
 `test/`       test applications client/server source  
 
 
+
 ## DOCUMENTATION
 
 Documentation is available at [API Documentation](http://fix8.org/fix8/html/)
 All the source code is self-documenting using doxygen.
+
 
 
 ## EXTERNAL DEPENDENCIES
@@ -50,11 +52,13 @@ libraries) being installed to build properly:
 - Intel Threading Building Blocks
 - Berkeley DB C++
 
+
 ## OPTIONAL DEPENDENCIES
 
 If you wish to build the html documentation, you will need:
 
 - Doxygen
+
 
 
 ## BUILDING ON UNIX/LINUX/MAC OS X
@@ -67,6 +71,7 @@ You **must** have libtool installed to build.
     % ./configure
     % make
     % make install
+
 
 ## MORE INFORMATION
 
