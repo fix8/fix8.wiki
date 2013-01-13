@@ -76,9 +76,9 @@ All the source code is self-documenting using doxygen.
 Fix8 requires the following third-party software (header files and
 libraries) being installed to build properly:
 
-- Poco C++ Libraries basic edition
-- Intel Threading Building Blocks
-- Berkeley DB C++
+- Poco C++ Libraries [basic edition](http://pocoproject.org/download/index.html)
+- Intel Threading Building Blocks [OSS edition](http://threadingbuildingblocks.org/download.php)
+- [Berkeley DB C++](http://download.oracle.com/berkeley-db/db-4.7.25.tar.gz)
   
 ## Optional Dependencies
 
