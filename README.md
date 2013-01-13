@@ -1,4 +1,10 @@
-### Introduction
+## Introduction
+
+The system is comprised of a compiler for generating C++ message and field encoders,
+decoders and instantiation tables; a runtime library to support the generated code
+and framework; and a complete client/server test application.
+
+## Features
 
 * [Fix8](http://www.fix8.org) helps you get your [FIX protocol](http://www.fixprotocol.org/) client or server up and running quickly. Using one of the standard FIX schemas you can have a FIX client or server up and running in next to no time.
 
@@ -20,13 +26,7 @@
 
 * Fix8 runs on industry standard Linux. Other \*NIX variants may work too.
 
-***
-
-The system is comprised of a compiler for generating C++ message and field encoders,
-decoders and instantiation tables; a runtime library to support the generated code
-and framework; and a complete client/server test application.
-
-The basic directory layout is as follows:
+## Directory Layout
 
 <table>
     <thead>
