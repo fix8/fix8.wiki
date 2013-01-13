@@ -91,7 +91,7 @@ If you wish to build the html documentation, you will need:
 ## Building on Linux/UNIX/OSX
 
 The build system is based on automake/autoconf/libtool.
-You **must** have libtool installed to build.
+You **must** have [libtool](www.gnu.org/software/libtool/)installed to build.
 
     % tar xvzf fix8-0.6.7.tar.gz
     % cd fix8-0.6.7
