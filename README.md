@@ -80,7 +80,7 @@ libraries) being installed to build properly:
 
 - Poco C++ Libraries [basic edition](http://pocoproject.org/download/index.html)
 - Intel Threading Building Blocks [OSS edition](http://threadingbuildingblocks.org/download.php)
-- [Berkeley DB C++](http://download.oracle.com/berkeley-db/db-4.7.25.tar.gz)
+- [Berkeley DB C++](http://www.oracle.com/technetwork/products/berkeleydb/downloads/index.html)
   
 ## Optional Dependencies
 
