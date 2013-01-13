@@ -84,7 +84,7 @@ libraries) being installed to build properly:
 
 If you wish to build the html documentation, you will need:
 
-- Doxygen
+- [Doxygen](www.doxygen.org)
   
 ## Building on Linux/UNIX/OSX
 
