@@ -33,17 +33,13 @@ The basic directory layout is as follows:
 `runtime/`    runtime library source  
 `schema/`     quickfix FIX xml schemas  
 `test/`       test applications client/server source  
-
-
-
-## DOCUMENTATION
+  
+## Documentation
 
 Documentation is available at [API Documentation](http://fix8.org/fix8/html/)
 All the source code is self-documenting using doxygen.
-
-
-
-## EXTERNAL DEPENDENCIES
+  
+## External Dependencies
 
 Fix8 requires the following third-party software (header files and
 libraries) being installed to build properly:
@@ -51,17 +47,14 @@ libraries) being installed to build properly:
 - Poco C++ Libraries basic edition
 - Intel Threading Building Blocks
 - Berkeley DB C++
-
-
-## OPTIONAL DEPENDENCIES
+  
+## Optional Dependencies
 
 If you wish to build the html documentation, you will need:
 
 - Doxygen
-
-
-
-## BUILDING ON UNIX/LINUX/MAC OS X
+  
+## Building on Linux/UNIX/OSX
 
 The build system is based on automake/autoconf/libtool.
 You **must** have libtool installed to build.
@@ -71,8 +64,7 @@ You **must** have libtool installed to build.
     % ./configure
     % make
     % make install
-
-
-## MORE INFORMATION
+  
+## More Information
 
 For more information, see the [Fix8 website.](http://www.fix8.org)
