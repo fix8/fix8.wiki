@@ -26,14 +26,46 @@ and framework; and a complete client/server test application.
 
 The basic directory layout is as follows:
 
-`./`          root directory with configure  
-`compiler/`   the f8c compiler source  
-`doc/`        doxygen documentation (optionally generated when built)  
-`include/`    header files for the runtime library and compiler  
-`runtime/`    runtime library source  
-`schema/`     quickfix FIX xml schemas  
-`test/`       test applications client/server source  
-  
+<table>
+    <thead>
+         <tr>
+            <th>Directory</th>
+            <th>Description</th>
+          </tr>
+    </thead>
+    <tbody>
+          <tr>
+             <td>./</td>
+             <td>root directory with configure</td>
+          </tr>
+          <tr>
+             <td>compiler/</td>
+             <td>the f8c compiler source</td>
+          </tr>
+          <tr>
+             <td>doc/</td>
+             <td>doxygen documentation (optionally generated when built)</td>
+          </tr>
+          <tr>
+             <td>include/</td>
+             <td>header files for the runtime library and compiler</td>
+          </tr>
+          <tr>
+             <td>runtime/</td>
+             <td>runtime library source</td>
+          </tr>
+          <tr>
+             <td>schema/</td>
+             <td>quickfix FIX xml schemas</td>
+          </tr>
+          <tr>
+             <td>test/</td>
+             <td>test applications client/server source  </td>
+          </tr>
+    </tbody>
+</table>
+   
+
 ## Documentation
 
 Documentation is available at [API Documentation](http://fix8.org/fix8/html/)
