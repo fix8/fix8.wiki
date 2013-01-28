@@ -1,4 +1,4 @@
-
+<center><img src="http://fix8.org/fix8/fix8_Logo_RGB.png"></center>
 
 ## [Fix8](http://www.fix8.org) Open Source C++ FIX Framework
 
