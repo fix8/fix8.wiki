@@ -1,17 +1,6 @@
-<div id="container">
-    <img src="http://fix8.org/fix8/fix8_Logo_RGB.png">
-    This is an image
-</div>
-
-#container {
-    height:100px;
-    line-height:100px;
-}
-
-#container img {
-    vertical-align:middle;
-    max-height:100%;
-}
+<p align="center">
+  <img src="http://fix8.org/fix8/fix8_Logo_RGB.png">
+</p>
 
 ## [Fix8](http://www.fix8.org) Open Source C++ FIX Framework
 
