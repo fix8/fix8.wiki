@@ -43,11 +43,11 @@ and framework; and a set of complete client/server test applications.
     </thead>
     <tbody>
           <tr>
-             <td>./</td>
+             <td>`./`</td>
              <td>root directory with configure</td>
           </tr>
           <tr>
-             <td>compiler/</td>
+             <td>`compiler/`</td>
              <td>the f8c compiler source</td>
           </tr>
           <tr>
