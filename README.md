@@ -52,6 +52,14 @@ and framework; and a set of complete client/server test applications.
           </tr>
           <tr>
              <td>doc/</td>
+             <td>Fix8 documentation</td>
+          </tr>
+          <tr>
+             <td>doc/man</td>
+             <td>manpages for Fix8 utilities</td>
+          </tr>
+          <tr>
+             <td>doc/html</td>
              <td>doxygen documentation (optionally generated when built)</td>
           </tr>
           <tr>
