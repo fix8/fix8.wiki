@@ -59,6 +59,10 @@ and framework; and a set of complete client/server test applications.
              <td>header files for the runtime library and compiler</td>
           </tr>
           <tr>
+             <td>include/ff/</td>
+             <td>header files for FastFlow</td>
+          </tr>         
+          <tr>
              <td>runtime/</td>
              <td>runtime library source</td>
           </tr>
