@@ -37,41 +37,41 @@ and framework; and a set of complete client/server test applications.
 <table>
     <thead>
          <tr>
-            <th><pre>Directory</pre></th>
+            <th>Directory</th>
             <th>Description</th>
           </tr>
     </thead>
     <tbody>
           <tr>
-             <td><pre>./</pre></td>
+             <td>./</td>
              <td>root directory with configure</td>
           </tr>
           <tr>
-             <td><pre>compiler/</pre></td>
+             <td>compiler/</td>
              <td>the f8c compiler source</td>
           </tr>
           <tr>
-             <td><pre>doc/</pre></td>
+             <td>doc/</td>
              <td>doxygen documentation (optionally generated when built)</td>
           </tr>
           <tr>
-             <td><pre>include/</pre></td>
+             <td>include/</td>
              <td>header files for the runtime library and compiler</td>
           </tr>
           <tr>
-             <td><pre>include/ff/</pre></td>
+             <td>include/ff/</td>
              <td>header files for FastFlow</td>
           </tr>         
           <tr>
-             <td><pre>runtime/</pre></td>
+             <td>runtime/</td>
              <td>runtime library source</td>
           </tr>
           <tr>
-             <td><pre>schema/</pre></td>
+             <td>schema/</td>
              <td>quickfix FIX xml schemas</td>
           </tr>
           <tr>
-             <td><pre>test/</pre></td>
+             <td>test/</td>
              <td>test applications client/server source</td>
           </tr>
     </tbody>
