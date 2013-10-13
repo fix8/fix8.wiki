@@ -116,6 +116,14 @@ You **must** have [libtool](http://www.gnu.org/software/libtool/) installed to b
     % make
     % make install
 
+## Support
+
+Please refer to the following pages for help:
+- [Fix8 support group](https://groups.google.com/forum/#!forum/fix8-support)
+- [FAQ](http://fix8.org/faq.html)
+- [API Documentation](http://fix8.org/fix8/html)
+- [Jira Issues page](https://fix8engine.atlassian.net/)
+
 ## More Information
 
 For more information, see the [Fix8 website.](http://www.fix8.org)
