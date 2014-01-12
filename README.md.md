@@ -169,6 +169,11 @@ Please refer to the following pages for help:
 - [Jira Issues page](https://fix8engine.atlassian.net/)
 - [Fix8 News](http://blog.fix8.org/)
 
+## Reporting problems
+
+Please go to the [Jira Issues page](https://fix8engine.atlassian.net/), register and create an issue. Provide as much detail as possible.
+If you have already implemented a fix, and wish to make a pull request on Github pleae create an issue in Jira first.
+
 ## License
 
 Fix8 is released under the [GNU LESSER GENERAL PUBLIC LICENSE Version 3](http://www.gnu.org/licenses/lgpl.html).
