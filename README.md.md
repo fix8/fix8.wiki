@@ -22,17 +22,17 @@ and framework; and a set of complete client/server test applications.
 
 * Fix8 contains a built-in unit test framework that's being continually revised and extended. Fix8 also has a metadata driven test harness that can be scripted to support captured or canned data playback.
 
-* Fix8 is a complete C++ FIX framework, including client/server session and connection classes; support for the standard FIX field types; FIX printer, async logger, async message persister and XML configuration classes.
+* Fix8 is a complete C++ FIX framework, with client/server session and connection classes (including SSL); support for the standard FIX field types; FIX printer, async logger, async message persister and XML configuration classes.
 
 * Fix8 statically supports nested components and groups to any depth. The Fix8 compiler and runtime library takes the pain out of using repeating groups.
 
-* Fix8 applications are fast. On production level hardware, client NewOrderSingle encode latency is now 2.2us, and ExecutionReport decode 4.5us. Without the framework overhead, NewOrderSingle encode latency is 1.4us. This is being continually improved.
+* Fix8 applications are fast. On production level hardware, client NewOrderSingle encode latency is now 2.1us, and ExecutionReport decode 3.2us. Without the framework overhead, NewOrderSingle encode latency is 1.4us. This is being continually improved.
 
 * Fix8 has been designed to be extended, customised or enhanced. If you have special requirements, Fix8 provides a flexible platform to develop your application on.
 
 * Fix8 supports field and value domain validation, mandatory/optional field assertion, field ordering, well-formedness testing, retransmission and standard session semantics.
 
-* Fix8 runs under industry standard Linux on IA32, x86-64, Itanium, PowerPC and ARMv7. It also now runs on *Windows*. Other \*NIX variants may work too.
+* Fix8 runs under industry standard Linux on IA32, x86-64, Itanium, PowerPC and ARMv7. It also now runs on *Windows* and *OSX*. Other \*NIX variants may work too.
 
 ## Directory Layout
 
@@ -144,8 +144,8 @@ If you wish to use BerkeleyDB for message persistence:
 The build system is based on automake/autoconf/libtool.
 You **must** have [libtool](http://www.gnu.org/software/libtool/) installed to build.
 
-	% tar xvzf 0.9.6.tar.gz
-	% cd fix8-0.9.6
+	% tar xvzf 1.0.0-RC3.tar.gz
+	% cd fix8-1.0.0-RC3
 	% ./bootstrap
 	% ./configure
 	% make
@@ -172,7 +172,8 @@ Please refer to the following pages for help:
 ## Reporting problems
 
 Please go to the [Jira Issues page](https://fix8engine.atlassian.net/), register and create an issue. Provide as much detail as possible.
-If you have already implemented a fix, and wish to make a pull request on Github pleae create an issue in Jira first.
+If you have already implemented a fix, and wish to make a pull request on Github please create an issue in Jira first. This will help us track
+the problem and ensure that the solution is properly tested.
 
 ## License
 
