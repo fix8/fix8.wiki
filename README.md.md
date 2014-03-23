@@ -144,8 +144,8 @@ If you wish to use BerkeleyDB for message persistence:
 The build system is based on automake/autoconf/libtool.
 You **must** have [libtool](http://www.gnu.org/software/libtool/) installed to build.
 
-	% tar xvzf 1.0.0-RC3.tar.gz
-	% cd fix8-1.0.0-RC3
+	% tar xvzf 1.0.0.tar.gz
+	% cd fix8-1.0.0
 	% ./bootstrap
 	% ./configure
 	% make
@@ -157,7 +157,7 @@ If you have built the test cases, you can also run them as follows:
 
 ## Building on Windows
 
-Please see [this document](https://fix8engine.atlassian.net/wiki/display/FX/Building) for detailed instructions for building on Windows.
+Please see [this document](https://fix8engine.atlassian.net/wiki/display/FX/Building+and+running+on+Windows) for detailed instructions for building on Windows.
 
 ## Support
 
