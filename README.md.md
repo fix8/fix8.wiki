@@ -188,8 +188,8 @@ Please refer to the following page:
 - Please review the topics on the [Fix8 support group](https://groups.google.com/forum/#!forum/fix8-support) and
 the [Fix8 developer group](https://groups.google.com/forum/#!forum/fix8-developer). If you cannot find any help there ask the forum for advice.
 
-- If you believe you have found a problem that needs fixing, please go to the [Jira Issues page](https://fix8engine.atlassian.net/),
-register and create an issue. Provide as much detail as possible.  If you have already implemented a fix, and wish to make a pull
+- If you believe you have found a problem that needs fixing, **please go to the [Jira Issues page](https://fix8engine.atlassian.net/),
+register and create an issue.** Provide as much detail as possible.  If you have already implemented a fix, and wish to make a pull
 request on Github please create an issue in Jira first. This will help us track the problem and ensure that the solution is properly tested.
 
 ## License
