@@ -186,7 +186,7 @@ Please refer to the following page:
 ## Getting help or reporting problems
 
 - Review the topics on the [Fix8 support group](https://groups.google.com/forum/#!forum/fix8-support) and
-the [Fix8 developer group](https://groups.google.com/forum/#!forum/fix8-developer). If you cannot find any help there **ask the forum for advice.**
+the [Fix8 developer group](https://groups.google.com/forum/#!forum/fix8-developer). If you cannot find any help there **create a new topic and ask the support group for advice.**
 
 - Please refrain from emailing us directly. **Any support question sent directly to us will be redirected to the support group.**
 
