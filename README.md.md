@@ -178,7 +178,7 @@ You **must** have [glibtool, autotools](http://www.jattcode.com/installing-autoc
 
 If you are using clang, you may also need the following switch with configure:
 
-% ./configure --enable-toggleassignmentvars=no
+	% ./configure --enable-toggleassignmentvars=no
 
 ## Building on Windows
 
