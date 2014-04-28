@@ -122,7 +122,7 @@ Additional libraries are needed for building on Windows, [see here](https://fix8
 
 Fix8 now **requires C++11 compiler support**. If you are using clang or gcc make sure you have the
 
-   -std=c++
+	-std=c++
 
 flag on your compiler command line. Some earlier compiler versions may no longer be supported. Sorry.
 ## Optional Dependencies
