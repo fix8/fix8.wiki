@@ -10,6 +10,7 @@ and framework; and a set of complete client/server test applications.
 
 ## Contents
 
+- [Contents](#contents)
 - [Features](#features)
 - [Directory Layout](#directory-layout)
 - [Documentation](#documentation)
