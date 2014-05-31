@@ -142,7 +142,7 @@ login is required. For our complete API Documentation see [here](http://fix8.org
              <td>This branch is used to marshall development changes that are ready for release. When significant changes are made to the dev branch, this branch will be used to keep other changes separate.</td>
           </tr>
           <tr>
-             <td>**gh-pages**/</td>
+             <td>gh-pages/</td>
              <td>https://github.com/fix8/fix8/tree/gh-pages/</td>
              <td>This branch contains the static html for the Fix8 website.</td>
           </tr>
