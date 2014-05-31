@@ -10,10 +10,10 @@ and framework; and a set of complete client/server test applications.
 
 ## Contents
 
-1    [Contents](#contents)
-1    [Features](#features)
-1    [Directory Layout](#directory-layout)
-1 [Documentation](#documentation)
+    1 [Contents](#contents)
+    1 [Features](#features)
+    1 [Directory Layout](#directory-layout)
+    1 [Documentation](#documentation)
 1 [Branch Layout](#branch-layout)
 1 [C++11](#c11)
 1 [External Dependencies (required)](#external-dependencies-required)
