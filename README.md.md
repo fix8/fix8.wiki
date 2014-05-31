@@ -8,6 +8,26 @@ The system is comprised of a compiler for generating C++ message and field encod
 decoders and instantiation tables; a runtime library to support the generated code
 and framework; and a set of complete client/server test applications.
 
+## Contents
+- [[Fix8](http://www.fix8.org) Open Source C++ FIX Engine](#fix8httpwwwfix8org-open-source-c-fix-engine)
+    - [Contents](#contents)
+    - [Features](#features)
+    - [Directory Layout](#directory-layout)
+    - [Documentation](#documentation)
+    - [Branch Layout](#branch-layout)
+    - [C++11](#c11)
+    - [External Dependencies (required)](#external-dependencies-required)
+    - [Optional Dependencies](#optional-dependencies)
+    - [Building on Linux/UNIX](#building-on-linuxunix)
+    - [Building on OSX](#building-on-osx)
+    - [Building on Windows](#building-on-windows)
+    - [Support](#support)
+    - [Downloads](#downloads)
+    - [Getting help or reporting problems](#getting-help-or-reporting-problems)
+    - [License](#license)
+    - [Fix8Pro and Fix8 Market Technologies](#fix8pro-and-fix8-market-technologies)
+    - [More Information](#more-information)
+
 ## Features
 
 * [Fix8](http://www.fix8.org) helps you get your [FIX protocol](http://www.fixprotocol.org/) client or server up and running quickly. Using one of the standard FIX schemas you can have a FIX client or server up and running in next to no time.
