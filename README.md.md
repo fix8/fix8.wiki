@@ -137,7 +137,7 @@ login is required. For our complete API Documentation see [here](http://fix8.org
 
 ## Branch Layout
 
-Branch|github path|Description
+:Branch:|github path|Description
 ------|-----------|-----------
 master|https://github.com/fix8/fix8/tree/master|This is the default branch. All stable releases are made here.
 dev|https://github.com/fix8/fix8/tree/dev|This is the development stream and is updated continually. Features and bug fixes scheduled for release are developed and tested here.
