@@ -137,12 +137,37 @@ login is required. For our complete API Documentation see [here](http://fix8.org
 
 ## Branch Layout
 
-Branch|github path|Description
-:------:|-----------|-----------
-master|https://github.com/fix8/fix8/tree/master|This is the default branch. All stable releases are made here.
-dev|https://github.com/fix8/fix8/tree/dev|This is the development stream and is updated continually. Features and bug fixes scheduled for release are developed and tested here.
-dev-premain|https://github.com/fix8/fix8/tree/dev-premain|This branch is used to marshall development changes that are ready for release. When significant changes are made to the dev branch, this branch will be used to keep other changes separate.
-gh-pages|https://github.com/fix8/fix8/tree/gh-pages|This branch contains the static html for the Fix8 website.
+<table>
+    <thead>
+         <tr>
+            <th style="white-space: nowrap">Branch</th>
+            <th style="white-space: nowrap">github path</th>
+            <th style="white-space: nowrap">Description</th>
+          </tr>
+    </thead>
+    <tbody>
+          <tr>
+             <td>master</td>
+             <td>https://github.com/fix8/fix8/tree/master</td>
+             <td>This is the default branch. All stable releases are made here.</td>
+          </tr>
+          <tr>
+             <td>dev</td>
+             <td>https://github.com/fix8/fix8/tree/dev</td>
+             <td>This is the development stream and is updated continually. Features and bug fixes scheduled for release are developed and tested here.</td>
+          </tr>
+          <tr>
+             <td>dev-premain</td>
+             <td>https://github.com/fix8/fix8/tree/dev-premain</td>
+             <td>This branch is used to marshall development changes that are ready for release. When significant changes are made to the dev branch, this branch will be used to keep other changes separate.</td>
+          </tr>
+          <tr>
+             <td>gh-pages</td>
+             <td>https://github.com/fix8/fix8/tree/gh-pages</td>
+             <td>This branch contains the static html for the Fix8 website.</td>
+          </tr>
+    </tbody>
+</table>
 
 ## C++11
 
