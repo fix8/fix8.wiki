@@ -140,9 +140,15 @@ login is required. For our complete API Documentation see [here](http://fix8.org
 <table>
     <thead>
          <tr>
-            <th>Branch</th>
-            <th>github path</th>
-            <th>Description</th>
+            <th>
+                Branch
+            </th>
+            <th>
+                github path
+            </th>
+            <th>
+                Description
+            </th>
           </tr>
     </thead>
     <tbody>
