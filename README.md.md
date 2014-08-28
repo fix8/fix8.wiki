@@ -285,6 +285,17 @@ sample configuruation files, config.log, etc.
 - If you have already implemented a fix, and wish to make a pull request on Github please create an issue in Jira first.
 This will help us track the problem and ensure that the solution is properly tested.
 
+- If you want to submit a change to the repository, it needs to be made on the dev branch The following instructions may help:
+
+1. Login to github
+2. Create a fork of fix8:dev
+3. Create a branch, like fixfor_hires_timer
+3. Make you changes to the branch
+4. Submit changes to your branch and push the branch to your fork 
+5. Create a pull request at fix8:dev
+6. Wait for pull request is accepted to fix8:dev
+7. Update your fork with recent fix8:dev
+
 - When considering submitting a problem report, make sure you have identified a **potential problem with Fix8 and not a problem with your application**.
 These aren't necessarily the same thing. For example if your application is crashing, there are many possible causes and some will relate
 to your build, your code and your configuration and will not be a problem with the framework implementation. Make sure you have eliminated
