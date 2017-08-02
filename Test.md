@@ -13,6 +13,7 @@ and framework; and a set of complete client/server test applications.
 ## Contents
 
 1. [Contents](#contents)
+1. [Repository Access](#access)
 1. [Features](#features)
 1. [Directory Layout](#directory-layout)
 1. [Documentation](#documentation)
@@ -26,10 +27,20 @@ and framework; and a set of complete client/server test applications.
 1. [Support](#support)
 1. [Downloads](#downloads)
 1. [Getting help or reporting problems](#getting-help-or-reporting-problems)
-1. [Making a Pull Request](#making-a-pull-request)
 1. [License](#license)
 1. [Fix8Pro and Fix8 Market Technologies](#fix8pro-and-fix8-market-technologies)
 1. [More Information](#more-information)
+
+## Repository Access
+
+The Master repository of Fix8 Community Edition has been moved from github to bitbucket. This repository is still free to access _but some restrictions now apply_.
+
+We have had to take this step to ensure the continuing viability of the project.
+
+### To Access The Repository
+1. You will need to [create or use your Atlassian ID](https://id.atlassian.com/signup?application=mac&tenant=&continue=)
+1. Once you have an ID, jump over to the [Fix8 Community Edition Repository Access Request](https://docs.google.com/forms/d/e/1FAIpQLSd24dDq1fqWb2Xrgx_UgqzeHY4TqCF2dnP1wxUw_8z2XRm7aQ/viewform?c=0&w=1&includes_info_params=true&usp=mail_form_link) and submit your request
+1. Once approved you will receive a notification with a link that will provide access to the repository
 
 ## Features
 
@@ -152,29 +163,24 @@ a login. For our complete API Documentation see [here](http://fix8.org/fix8/html
     <thead>
          <tr>
             <th>Branch</th>
-            <th>github path</th>
             <th>Description</th>
          </tr>
     </thead>
     <tbody>
           <tr>
              <td><pre>master</pre></td>
-             <td>https://github.com/fix8/fix8/tree/master</td>
              <td>This is the default branch. All stable releases are made here.</td>
           </tr>
           <tr>
              <td><pre>dev</pre></td>
-             <td>https://github.com/fix8/fix8/tree/dev</td>
              <td>This is the development stream and is updated continually. Features and bug fixes scheduled for release are developed and tested here.</td>
           </tr>
           <tr>
              <td><pre>dev-premain</pre></td>
-             <td>https://github.com/fix8/fix8/tree/dev-premain</td>
              <td>This branch is used to marshall development changes that are ready for release. When significant changes are made to the dev branch, this branch will be used to keep other changes separate.</td>
           </tr>
           <tr>
              <td><pre>gh-pages</pre></td>
-             <td>https://github.com/fix8/fix8/tree/gh-pages</td>
              <td>This branch contains the static html for the Fix8 website.</td>
           </tr>
     </tbody>
@@ -311,20 +317,6 @@ Also, consider the following:
 - If you are on [LinkedIn](http://linkedin.com) join the LinkedIn group **Fix8 Users and Developers**
 for more help and information about the Fix8 project.
 
-## Making a Pull Request
-
-If you want to submit a change to the repository, it needs to be *made on the dev branch*. The following instructions may help:
-
-1. Login to Jira, create a ticket for your changes, describing in detail the bug fix or improvement
-1. Login to github
-1. Create a fork of fix8
-1. If you are using the command line git, clone your fork and choose the dev branch<br><code>% git clone https://github.com/[your_repo_name]/fix8.git -b dev</code>
-1. Make your changes to this branch
-1. Submit changes to your branch and push the branch to your fork
-1. Create a pull request at fix8:dev
-1. Wait for your pull request to be accepted to fix8:dev
-1. Update your fork with recent fix8:dev
-
 ## License
 
 Fix8 is released under the [GNU LESSER GENERAL PUBLIC LICENSE Version 3](http://www.gnu.org/licenses/lgpl.html).
@@ -343,23 +335,3 @@ For more information about Fix8Pro see the [Fix8Pro website.](http://www.fix8mt.
 ## More Information
 
 For more information, see the [Fix8 website.](http://www.fix8.org)
-
-
-
-![Fix8 Community Edition](http://fix8.org/fix8/fix8_Logo_RGB.png)
-
-# Important Information about Fix8 Community Edition #
-
-The Master repository of Fix8 Community Edition has been moved from github to bitbucket. This repository is still free to access with the following restrictions now apply.
-We have had to take this step in order to ensure the continuing viability of the project.
-
-## To Access The Repository
-* You will need to [create or use your Atlassian ID](https://id.atlassian.com/signup?application=mac&tenant=&continue=)
-* Once you have an ID, jump over to the [Fix8 Community Edition Repository Access Request]() and submit your request
-* Once approved you will receive a notification and you can then access the repository
-
-### What is this repository for? ###
-
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
