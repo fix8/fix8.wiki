@@ -343,3 +343,23 @@ For more information about Fix8Pro see the [Fix8Pro website.](http://www.fix8mt.
 ## More Information
 
 For more information, see the [Fix8 website.](http://www.fix8.org)
+
+
+
+![Fix8 Community Edition](http://fix8.org/fix8/fix8_Logo_RGB.png)
+
+# Important Information about Fix8 Community Edition #
+
+The Master repository of Fix8 Community Edition has been moved from github to bitbucket. This repository is still free to access with the following restrictions now apply.
+We have had to take this step in order to ensure the continuing viability of the project.
+
+## To Access The Repository
+* You will need to [create or use your Atlassian ID](https://id.atlassian.com/signup?application=mac&tenant=&continue=)
+* Once you have an ID, jump over to the [Fix8 Community Edition Repository Access Request]() and submit your request
+* Once approved you will receive a notification and you can then access the repository
+
+### What is this repository for? ###
+
+* Quick summary
+* Version
+* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
