@@ -25,7 +25,6 @@ and framework; and a set of complete client/server test applications.
 1. [Building on OSX](#building-on-osx)
 1. [Building on Windows](#building-on-windows)
 1. [Support](#support)
-1. [Downloads](#downloads)
 1. [Getting help or reporting problems](#getting-help-or-reporting-problems)
 1. [License](#license)
 1. [Fix8Pro and Fix8 Market Technologies](#fix8pro-and-fix8-market-technologies)
@@ -279,11 +278,6 @@ Please refer to the following pages for help:
 - [Fix8 News](http://blog.fix8.org/)
 - [Wiki](https://fix8engine.atlassian.net/wiki)
 - [Twitter](https://twitter.com/fix8engine)
-
-## Downloads
-
-Please refer to the following page:
-- [Downloads](http://fix8.org/downloads.html)
 
 ## Getting help or reporting problems
 
