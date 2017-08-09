@@ -34,7 +34,7 @@ and framework; and a set of complete client/server test applications.
 
 The Master repository of Fix8 Community Edition has been moved from github to bitbucket. This repository is still free to access but _some restrictions apply_.
 
-We are moving Fix8 to an [Open Core](https://en.wikipedia.org/wiki/Open_core) model. Until then, the community edition will still be availble.
+We are moving Fix8 to an [Open Core](https://en.wikipedia.org/wiki/Open_core) model. Until then, the community edition will still be available.
 
 ### To Access The Repository
 1. You will need to [create or use your Atlassian ID](https://id.atlassian.com)
