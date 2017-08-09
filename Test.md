@@ -32,10 +32,10 @@ and framework; and a set of complete client/server test applications.
 
 ## Repository Access
 
-The Master repository of Fix8 Community Edition has been moved from github to bitbucket. This repository is still free to access but _some restrictions now apply_.
+The Master repository of Fix8 Community Edition has been moved from github to bitbucket. This repository is still free to access but _some restrictions apply_.
 
 ### To Access The Repository
-1. You will need to [create or use your Atlassian ID as an email address](https://id.atlassian.com/signup?application=mac&tenant=&continue=)
+1. You will need to [create or use your Atlassian ID as an email address](https://id.atlassian.com)
 1. Once you have an ID, jump over to the [Fix8 Community Edition Repository Access Request](https://docs.google.com/forms/d/e/1FAIpQLSd24dDq1fqWb2Xrgx_UgqzeHY4TqCF2dnP1wxUw_8z2XRm7aQ/viewform?c=0&w=1&includes_info_params=true&usp=mail_form_link) and submit your request
 1. Once approved you will receive a notification with a link that will provide access to the repository
 
@@ -297,7 +297,7 @@ the [Fix8 Developer Group](https://groups.google.com/forum/#!forum/fix8-develope
 register and create an issue.** Select 'fix8' as the project and provide *as much detail as possible*. Attach supporting files and extracts, like logfiles,
 stack traces, sample configuruation files, config.log, etc.
 
-1. If you have already implemented a fix, and wish to make a pull request on Github, *create an issue in Jira first*.
+1. If you have already implemented a fix, and wish to make a pull request on Bitbucket, *create an issue in Jira first*.
 This will help us track the problem and ensure that the solution is properly tested.
 
 Also, consider the following:
