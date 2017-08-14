@@ -30,11 +30,21 @@ and framework; and a set of complete client/server test applications.
 1. [Fix8Pro and Fix8 Market Technologies](#fix8pro-and-fix8-market-technologies)
 1. [More Information](#more-information)
 
-## Repository Access
+## Repository Access - Notice to To the FIX 8 Community
 
 The Master repository of Fix8 Community Edition has been moved from github to bitbucket. This repository is still free to access but _some restrictions apply_.
 
-We are moving Fix8 to an [Open Core](https://en.wikipedia.org/wiki/Open_core) model. Until then, the community edition will still be available.
+Over the past years, the Fix8 Open Source project has generated a strong interest in the community and this is a great source of pride to us - yet the number of contributions from individuals and teams outside of the core group of developers, has not been keeping up.
+
+This is making it increasingly difficult for us to determine the top priorities for the improvement of the project and the product itself - to address this, we intend to migrate the source code from GitHub to BitBucket and condition access to the source code on a free registration. 
+
+Rest assured that the open source nature of the project, and practically, the license it is placed under, remain unchanged. Our primary goal is to gain a better understanding of the community and the nature of the projects in which FIX 8 is considered to play a part, to steer the ongoing development in the right direction.
+
+We plan to move Fix8 to an [Open Core](https://en.wikipedia.org/wiki/Open_core) model. Until then, the current community edition will still be available.
+
+Feel free to contact us with comments.
+
+Best regards, the FIX 8 Core Development Team 
 
 ### To Access The Repository
 1. You will need to [create or use your Atlassian ID](https://id.atlassian.com)
