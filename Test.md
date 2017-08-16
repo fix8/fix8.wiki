@@ -38,9 +38,9 @@ Over the past years, the Fix8 Open Source project has generated a strong interes
 
 This is making it increasingly difficult for us to determine the top priorities for the improvement of the project and the product itself - to address this, we intend to migrate the source code from GitHub to BitBucket and condition access to the source code on a free registration. 
 
-Rest assured that the open source nature of the project, and practically, the license it is placed under, remain unchanged. Our primary goal is to gain a better understanding of the community and the nature of the projects in which FIX 8 is considered to play a part, to steer the ongoing development in the right direction.
+Rest assured that the open source nature of the project, and practically, the license it is placed under, remain unchanged. Our primary goal is to gain a better understanding of the community and the nature of the projects in which Fix8 is considered to play a part, to steer the ongoing development in the right direction.
 
-We plan to move Fix8 to an [Open Core](https://en.wikipedia.org/wiki/Open_core) model. Until then, the current community edition will still be available.
+Our long term plan is to move Fix8 to an [Open Core](https://en.wikipedia.org/wiki/Open_core) model.
 
 Feel free to contact us with comments.
 
