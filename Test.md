@@ -32,7 +32,7 @@ and framework; and a set of complete client/server test applications.
 
 ## Repository Access - Notice to the Fix8 Community
 
-The Master repository of Fix8 Community Edition has been moved from github to bitbucket. This repository is still free to access but _some restrictions apply_.
+The Master repository of Fix8 Community Edition has been **moved from github to bitbucket**. This repository is still free to access but _some restrictions apply_.
 
 Over the past years, the Fix8 Open Source project has generated a strong interest in the community and this is a great source of pride to us - yet the number of contributions from individuals and teams outside of the core group of developers, has not been keeping up.
 
@@ -44,7 +44,7 @@ Our long term plan is to move Fix8 to an [Open Core](https://en.wikipedia.org/wi
 
 Feel free to contact us with comments.
 
-Best regards, the FIX 8 Core Development Team 
+Best regards, the Fix8 Core Development Team 
 
 ### To Access The Repository
 1. You will need to [create or use your Atlassian ID](https://id.atlassian.com)
