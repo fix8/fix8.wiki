@@ -13,7 +13,7 @@ and framework; and a set of complete client/server test applications.
 ## Contents
 
 1. [Contents](#contents)
-1. [Repository Access - Notice to the Fix8 Community](#access)
+1. [Repository Access, Notice to the Fix8 Community](#access)
 1. [Features](#features)
 1. [Directory Layout](#directory-layout)
 1. [Documentation](#documentation)
@@ -30,7 +30,7 @@ and framework; and a set of complete client/server test applications.
 1. [Fix8Pro and Fix8 Market Technologies](#fix8pro-and-fix8-market-technologies)
 1. [More Information](#more-information)
 
-## Repository Access - Notice to the Fix8 Community
+## Repository Access, Notice to the Fix8 Community
 
 The Master repository of Fix8 Community Edition has been **moved from github to bitbucket**. This repository is still free to access but _some restrictions apply_.
 
@@ -49,7 +49,7 @@ Best regards, the Fix8 Core Development Team
 ### To Access The Repository
 1. You will need to [create or use your Atlassian ID](https://id.atlassian.com)
 1. Once you have an ID, jump over to the [Fix8 Community Edition Repository Access Request](https://docs.google.com/forms/d/e/1FAIpQLSd24dDq1fqWb2Xrgx_UgqzeHY4TqCF2dnP1wxUw_8z2XRm7aQ/viewform?c=0&w=1&includes_info_params=true&usp=mail_form_link) and submit your request
-1. Once approved you will receive a notification with a link that will provide access to the repository
+1. Once approved you will receive a notification with a link that will provide access to the repository. This access will also be granted to the Fix8 Jira (Issue tracking) and Wiki.
 
 ## Features
 
